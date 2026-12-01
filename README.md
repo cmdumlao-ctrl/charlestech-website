@@ -47,3 +47,6 @@ Review terms.html for suitability before public release; it is a general website
 
 ## Developer toolkit
 Open https://cmdumlao-ctrl.github.io/charlestech-website/developer.html to generate release tags and notes, select featured applications, and prepare announcements. It loads the current configuration and exports JSON for manual commit through the authenticated GitHub editor. It is a public helper, not a secure admin portal. Contact service activation is intentionally deferred until the final stage.
+
+## Compatibility and indexing
+The requirements object in site-config.json accepts verified requirement text keyed by application prefix, then by Android or Windows. Example: {"solar-learning-studio":{"Android":"Verified minimum OS and device requirements here"}}. Leave unverified requirements empty. The sitemap lists standalone public pages; hash-based app detail views are not independent indexable pages. Submit the sitemap to Search Console only after verifying ownership if desired. The developer toolkit is excluded from indexing by its noindex meta tag, not protected by authentication.
