@@ -1,0 +1,9 @@
+{
+  "advertising": {
+    "enabled": false,
+    "provider": null,
+    "placement": "in-app",
+    "note": "No advertising SDK or website advertising script enabled. Confirm provider eligibility, privacy disclosures and consent before activating."
+  },
+  "screenshots": {}
+}
