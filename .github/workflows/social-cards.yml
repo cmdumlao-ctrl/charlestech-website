@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'tools/generate_social_cards.py'
+      - 'apps/*.html'
       - '.github/workflows/social-cards.yml'
   workflow_dispatch:
 permissions:

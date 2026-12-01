@@ -2,10 +2,24 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import json
+from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'artwork/social'
 OUT.mkdir(parents=True,exist_ok=True)
 SPECS=[["app-center","App Center","Windows & Android software","Explore CharlesTech applications and technical learning tools."],["services","Professional Services","Technology. Repair. Personalization.","Smart key fob upgrades, computer repair and engraving."],["smart-key-fob","Digital Smart LCD","Alcantara Edition","Touchscreen key fob customization and vehicle inquiries."],["videos","Video Center","Vehicle upgrade demonstrations","Explore CharlesTech public YouTube Shorts."],["computer-repair","Computer & Laptop Repair","Software and hardware assessment","Describe your device and request an individual quotation."],["laser-engraving","Personalized Laser Engraving","Custom designs and accessories","Inquire about names, artwork and personalized gifts."]]
+class AppMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.meta={}
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='meta':
+            self.meta[a.get('property',a.get('name',''))]=a.get('content','')
+for page in sorted((ROOT/'apps').glob('*.html')):
+    m=AppMetadata()
+    m.feed(page.read_text(encoding='utf-8'))
+    title=m.meta['og:title'].replace(' | CharlesTech','')
+    SPECS.append([page.stem,title,'CharlesTech Application Catalogue',m.meta['description']])
 def font(size,bold=False):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf',size)
 def wrap(draw,text,f,maxw):
@@ -32,8 +46,9 @@ for slug,title,subtitle,desc in SPECS:
     product=slug=='smart-key-fob'
     maxw=625 if product else 1050
     yy=190
-    for line in wrap(d,title,font(61,True),maxw):
-        d.text((70,yy),line,font=font(61,True),fill='#f0f8ff'); yy+=75
+    title_size=61 if len(title)<34 else 49
+    for line in wrap(d,title,font(title_size,True),maxw):
+        d.text((70,yy),line,font=font(title_size,True),fill='#f0f8ff'); yy+=title_size+14
     yy+=12
     for line in wrap(d,subtitle,font(34,True),maxw):
         d.text((70,yy),line,font=font(34,True),fill='#58d9ff');yy+=43

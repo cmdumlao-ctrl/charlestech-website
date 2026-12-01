@@ -95,7 +95,7 @@ if shutil.which("node"):
 # Verify social sharing images whenever present. Missing generated assets are a warning
 # while the separate social-card generation workflow publishes them.
 import struct
-for slug in ("app-center","services","smart-key-fob","videos","computer-repair","laser-engraving"):
+for slug in ("app-center","services","smart-key-fob","videos","computer-repair","laser-engraving", *sorted(p.stem for p in (ROOT/"apps").glob("*.html"))):
     asset = ROOT / "artwork" / "social" / (slug + ".png")
     if not asset.is_file():
         warnings.append(f"Social card awaiting generation: {asset.name}")
