@@ -92,6 +92,19 @@ if shutil.which("node"):
     for path in ROOT.glob("*.js"):
         proc = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
         if proc.returncode: errors.append(f"{path.name}: {proc.stderr}")
+# Verify social sharing images whenever present. Missing generated assets are a warning
+# while the separate social-card generation workflow publishes them.
+import struct
+for slug in ("app-center","services","smart-key-fob","videos","computer-repair","laser-engraving"):
+    asset = ROOT / "artwork" / "social" / (slug + ".png")
+    if not asset.is_file():
+        warnings.append(f"Social card awaiting generation: {asset.name}")
+        continue
+    data = asset.read_bytes()
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", data[16:24]) != (1200,630):
+        errors.append(f"Invalid social card: {asset.name}")
+    if len(data) > 500_000: warnings.append(f"Large social card: {asset.name}")
+
 # Check security baseline on public HTML pages (404 is a minimal static fallback).
 for f in pages:
     if f.name == "404.html": continue

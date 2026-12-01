@@ -68,3 +68,6 @@ Run `pip install playwright==1.51.0`, `python -m playwright install chromium`, t
 
 ## Service inquiry catalogue
 Computer repair and engraving topic buttons prefill a local inquiry. No request is transmitted without the customer's action in Messenger. Categories are not guarantees of repair capability or engraving material suitability. Portfolio photographs should be added only when authentic and approved. The security audit checks meta policy presence; HTTP security headers require hosting support.
+
+## Production asset checks
+`python tools/check_assets.py` reports static asset sizes and enforces core page/script budgets. `python tools/check_site.py` validates generated social image dimensions and format. These are static checks, not measured load times or a full security audit. Social sharing caches may need refreshing after deployment.

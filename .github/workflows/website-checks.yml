@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: python tools/check_site.py
+      - run: python tools/check_assets.py
   browser-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
