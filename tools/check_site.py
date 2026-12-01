@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Static CharlesTech website audit; no external Python dependencies."""
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+errors = []
+warnings = []
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.duplicates = []
+        self.links = []
+        self.viewport = False
+        self.title = False
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        ident = attrs.get("id")
+        if ident:
+            if ident in self.ids: self.duplicates.append(ident)
+            self.ids.add(ident)
+        if tag == "title": self.title = True
+        if tag == "meta" and attrs.get("name") == "viewport": self.viewport = True
+        for key in ("href", "src"):
+            if attrs.get(key): self.links.append(attrs[key])
+
+pages = {}
+for f in sorted(ROOT.rglob("*.html")):
+    if ".git" in f.parts: continue
+    p = Page()
+    source = f.read_text(encoding="utf-8")
+    p.feed(source)
+    pages[f.resolve()] = p
+    if not p.title or not p.viewport:
+        errors.append(f"{f.relative_to(ROOT)}: missing title or viewport")
+    for ident in p.duplicates:
+        errors.append(f"{f.relative_to(ROOT)}: duplicate ID {ident}")
+    if shutil.which("node"):
+        for js in re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", source, re.I):
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "check.js"
+                path.write_text(js, encoding="utf-8")
+                proc = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
+                if proc.returncode: errors.append(f"{f.relative_to(ROOT)}: JavaScript syntax error: {proc.stderr}")
+for f, p in pages.items():
+    for link in p.links:
+        u = urlsplit(link)
+        if u.scheme or u.netloc or not u.path and not u.fragment: continue
+        target = (f.parent / unquote(u.path)).resolve() if u.path else f
+        if target.is_dir(): target = target / "index.html"
+        if not target.is_relative_to(ROOT) or not target.exists():
+            errors.append(f"{f.relative_to(ROOT)}: missing local target {link}")
+        elif u.fragment and target in pages and not u.fragment.startswith("app/") and u.fragment not in pages[target].ids:
+            errors.append(f"{f.relative_to(ROOT)}: missing fragment {link}")
+try:
+    cfg = json.loads((ROOT / "site-config.json").read_text(encoding="utf-8"))
+    for key in ("advertising", "contact", "screenshots", "featured", "news", "requirements"):
+        if key not in cfg: errors.append(f"Configuration missing {key}")
+    for key in cfg.get("featured", []):
+        if not (ROOT / "apps" / (key + ".html")).is_file(): errors.append(f"Unknown featured app: {key}")
+    for paths in cfg.get("screenshots", {}).values():
+        for name in paths:
+            target = (ROOT / name).resolve()
+            if not target.is_relative_to(ROOT) or not target.is_file(): errors.append(f"Missing screenshot: {name}")
+except Exception as exc:
+    errors.append(f"Invalid configuration: {exc}")
+try:
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls = ET.parse(ROOT / "sitemap.xml").findall("s:url/s:loc", ns)
+    base = "https://cmdumlao-ctrl.github.io/charlestech-website/"
+    for loc in urls:
+        url = loc.text or ""
+        if not url.startswith(base): errors.append(f"Unexpected sitemap URL: {url}"); continue
+        target = ROOT / (url[len(base):] or "index.html")
+        if not target.is_file(): errors.append(f"Missing sitemap target: {url}")
+except Exception as exc:
+    errors.append(f"Invalid sitemap: {exc}")
+if not shutil.which("node"): warnings.append("Node.js unavailable; JavaScript syntax checks skipped.")
+print(f"Inspected {len(pages)} HTML pages.")
+for warning in warnings: print("WARNING:", warning)
+for error in errors: print("FAIL:", error)
+print(f"{len(errors)} static audit errors.")
+raise SystemExit(bool(errors))

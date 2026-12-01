@@ -49,4 +49,10 @@ Review terms.html for suitability before public release; it is a general website
 Open https://cmdumlao-ctrl.github.io/charlestech-website/developer.html to generate release tags and notes, select featured applications, and prepare announcements. It loads the current configuration and exports JSON for manual commit through the authenticated GitHub editor. It is a public helper, not a secure admin portal. Contact service activation is intentionally deferred until the final stage.
 
 ## Compatibility and indexing
-The requirements object in site-config.json accepts verified requirement text keyed by application prefix, then by Android or Windows. Example: {"solar-learning-studio":{"Android":"Verified minimum OS and device requirements here"}}. Leave unverified requirements empty. The sitemap lists standalone public pages; hash-based app detail views are not independent indexable pages. Submit the sitemap to Search Console only after verifying ownership if desired. The developer toolkit is excluded from indexing by its noindex meta tag, not protected by authentication.
+The requirements object in site-config.json accepts verified requirement text keyed by application prefix, then by Android or Windows. Example: {"solar-learning-studio":{"Android":"Verified minimum OS and device requirements here"}}. Leave unverified requirements empty. The sitemap lists standalone public pages, including twelve permanent application landing pages under apps/. The older hash-based detail views remain available for full release history and screenshots. Submit the sitemap to Search Console only after verifying ownership if desired. The developer toolkit is excluded from indexing by its noindex meta tag, not protected by authentication.
+
+## Permanent application links
+Share https://cmdumlao-ctrl.github.io/charlestech-website/apps/<app-prefix>.html. Each page fetches public GitHub releases and includes unique metadata. Keep these pages, the main catalogue and sitemap synchronized when adding applications.
+
+## Local automated website audit
+Run `python tools/check_site.py` from the repository root using Python 3. The audit checks static local links, duplicate HTML IDs, metadata, configuration, sitemap targets, and inline JavaScript syntax if Node.js is installed. It does not test browser interactions or live email/advertising services.
