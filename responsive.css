@@ -142,3 +142,10 @@ body.light #apps .app-buttons .app-secondary{color:#144f78;border-color:#bdd3e4}
 @media(max-width:1150px){#apps .grid:not(.listview){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){#apps .grid:not(.listview){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#apps .grid:not(.listview){grid-template-columns:minmax(0,1fr)}#apps .app.app-v4{padding:14px;gap:11px}#apps .grid.listview .app.app-v4{display:flex}#apps .grid.listview .app-visual{display:none}#apps .grid.listview .app-buttons .btn{width:100%}}
+
+/* V5: preserve complete SVG silhouettes, including rotated corners and strokes. */
+#apps .app.app-v4 .app-visual,#apps .grid.listview .app.app-v4 .app-visual{height:auto;min-height:112px;flex:0 0 auto;padding:12px;overflow:visible;display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;box-sizing:border-box}
+#apps .app.app-v4 .app-illustration{display:block;flex:0 1 auto;width:min(100%,180px);height:auto;max-width:100%;max-height:none;aspect-ratio:244/164;object-fit:contain;object-position:center;margin:0;transform:none;filter:none}
+#featured .featuredcard img,.detailtop img{object-fit:contain;object-position:center;max-width:100%;height:auto;aspect-ratio:244/164}
+#apps .app.app-v4 .app-title-block,#apps .app.app-v4 .app-summary,#apps .app.app-v4 .app-bottom{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:560px){#apps .app.app-v4 .app-visual{padding:10px;min-height:100px}#apps .grid.listview .app.app-v4 .app-visual{display:none}}
