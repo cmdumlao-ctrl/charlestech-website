@@ -10,5 +10,18 @@
     "provider": "formspree",
     "endpoint": "",
     "enabled": false
-  }
+  },
+  "featured": [
+    "solar-learning-studio",
+    "smart-pos",
+    "pdf-office-studio",
+    "dj-ultimate-beat"
+  ],
+  "news": [
+    {
+      "title": "CharlesTech App Center is under development",
+      "date": "2026-12-01",
+      "text": "Our independent application catalogue is being prepared for public downloads. No application releases are available yet."
+    }
+  ]
 }
