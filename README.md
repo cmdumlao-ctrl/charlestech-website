@@ -35,3 +35,12 @@ site-config.json is a readiness record, not an advertising SDK. Advertising rema
 
 ## Launch checks
 Check desktop and mobile layouts, both themes, search, filters, app links, browser back navigation, share, privacy/support links, actual download and update installation. Check API failure behavior. Verify all release assets are intended for public distribution. Actual application release and ad activation are separate steps.
+
+## Direct contact delivery (optional)
+1. Create a Formspree account and form for the support inbox; verify the receiving address and configure spam protection.
+2. Copy its public HTTPS form endpoint (https://formspree.io/f/ followed by the form ID).
+3. In site-config.json set contact.endpoint to that endpoint and contact.enabled to true. Never add a private key or password.
+4. Verify the privacy notice, deploy, submit a test enquiry and check inbox delivery. Disable the setting if delivery fails. The email fallback works while direct mode is disabled.
+
+## Terms
+Review terms.html for suitability before public release; it is a general website terms draft, not an application license or legal review.
