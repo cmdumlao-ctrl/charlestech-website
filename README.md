@@ -56,3 +56,6 @@ Share https://cmdumlao-ctrl.github.io/charlestech-website/apps/<app-prefix>.html
 
 ## Local automated website audit
 Run `python tools/check_site.py` from the repository root using Python 3. The audit checks static local links, duplicate HTML IDs, metadata, configuration, sitemap targets, and inline JavaScript syntax if Node.js is installed. It does not test browser interactions or live email/advertising services.
+
+## Smart Key Fob services
+The service page uses the official CharlesTech Shorts collection at https://www.youtube.com/@charlestech0227/shorts. Add verified individual video IDs to key-fob-videos.json as an array of objects with id and title fields. Do not add videos from unrelated channels. The vehicle enquiry form copies the details locally for manual submission via Messenger. Contact service activation remains deferred.
