@@ -8,7 +8,10 @@ for f in sorted(ROOT.rglob("*")):
     if f.suffix.lower() not in (".html",".css",".js",".svg",".webp",".png",".json"): continue
     if f.relative_to(ROOT).as_posix().startswith("artwork/artwork/"): continue
     rows.append({"path":f.relative_to(ROOT).as_posix(),"bytes":f.stat().st_size})
-budgets={"index.html":350000,"smart-key-fob.html":180000,"alcantara-gallery.js":25000,"shorts-gallery.js":35000}
+budgets={"index.html":100000,"smart-key-fob.html":100000,"alcantara-gallery.js":15000,"shorts-gallery.js":15000,"privacy-center.js":12000,"social-share.js":12000}
+for r in rows:
+    if r["path"].startswith("artwork/alcantara/") and r["path"].endswith(".svg"): budgets[r["path"]]=100000
+    if r["path"].startswith("artwork/social/"): budgets[r["path"]]=350000
 errors=[r["path"] for r in rows if r["path"] in budgets and r["bytes"]>budgets[r["path"]]]
 print("Largest website assets:")
 for r in sorted(rows,key=lambda x:x["bytes"],reverse=True)[:12]: print(f'{r["bytes"]:>9,} bytes  {r["path"]}')
