@@ -65,3 +65,6 @@ The Sync CharlesTech YouTube Shorts workflow runs on setup changes, manually, an
 
 ## Browser regression audit
 Run `pip install playwright==1.51.0`, `python -m playwright install chromium`, then `python tools/check_browser.py`. The CI browser job checks all HTML pages at seven viewport widths, catalogue interactions and mocked inline video playback. External API and YouTube responses are mocked; real video playback and real device verification remain separate checks.
+
+## Service inquiry catalogue
+Computer repair and engraving topic buttons prefill a local inquiry. No request is transmitted without the customer's action in Messenger. Categories are not guarantees of repair capability or engraving material suitability. Portfolio photographs should be added only when authentic and approved. The security audit checks meta policy presence; HTTP security headers require hosting support.

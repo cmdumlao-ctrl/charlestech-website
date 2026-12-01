@@ -92,6 +92,14 @@ if shutil.which("node"):
     for path in ROOT.glob("*.js"):
         proc = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
         if proc.returncode: errors.append(f"{path.name}: {proc.stderr}")
+# Check security baseline on public HTML pages (404 is a minimal static fallback).
+for f in pages:
+    if f.name == "404.html": continue
+    source = f.read_text(encoding="utf-8")
+    if 'Content-Security-Policy' not in source:
+        warnings.append(f"{f.relative_to(ROOT)}: missing CSP meta policy")
+    if 'name="referrer"' not in source:
+        warnings.append(f"{f.relative_to(ROOT)}: missing explicit referrer policy")
 if not shutil.which("node"): warnings.append("Node.js unavailable; JavaScript syntax checks skipped.")
 print(f"Inspected {len(pages)} HTML pages.")
 for warning in warnings: print("WARNING:", warning)
