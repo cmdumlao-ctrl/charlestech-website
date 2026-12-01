@@ -83,6 +83,15 @@ try:
         if not target.is_file(): errors.append(f"Missing sitemap target: {url}")
 except Exception as exc:
     errors.append(f"Invalid sitemap: {exc}")
+# Validate dynamic image paths, not just HTML links.
+for slug in ("yellow-brown","red","purple","navy-blue","light-blue","green","dark-gray","dark-blue","coffee-brown","brown","black"):
+    asset = ROOT / "artwork" / "alcantara" / (slug + ".webp")
+    if not asset.is_file(): errors.append(f"Missing Alcantara image: {asset.name}")
+    elif asset.read_bytes()[:4] != b"RIFF" or asset.read_bytes()[8:12] != b"WEBP": errors.append(f"Invalid WebP: {asset.name}")
+if shutil.which("node"):
+    for path in ROOT.glob("*.js"):
+        proc = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
+        if proc.returncode: errors.append(f"{path.name}: {proc.stderr}")
 if not shutil.which("node"): warnings.append("Node.js unavailable; JavaScript syntax checks skipped.")
 print(f"Inspected {len(pages)} HTML pages.")
 for warning in warnings: print("WARNING:", warning)

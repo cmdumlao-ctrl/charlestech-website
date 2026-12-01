@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cmdumlao-ctrl.github.io/charlestech-website/sitemap.xml
