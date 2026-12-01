@@ -44,7 +44,11 @@ for f in sorted(ROOT.rglob("*.html")):
     for ident in p.duplicates:
         errors.append(f"{f.relative_to(ROOT)}: duplicate ID {ident}")
     if shutil.which("node"):
-        for js in re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", source, re.I):
+        for attrs, js in re.findall(r"<script\b([^>]*)>([\s\S]*?)</script>", source, re.I):
+            if "application/ld+json" in attrs:
+                try: json.loads(js)
+                except ValueError: errors.append(f"{f.relative_to(ROOT)}: invalid structured data")
+                continue
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "check.js"
                 path.write_text(js, encoding="utf-8")

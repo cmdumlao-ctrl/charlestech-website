@@ -18,6 +18,8 @@ jobs:
           node-version: '22'
       - run: python tools/check_site.py
       - run: python tools/check_assets.py
+      - run: python tools/check_security.py
+      - run: python tools/check_seo.py
   browser-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
