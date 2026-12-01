@@ -67,3 +67,38 @@ header nav{min-width:0;max-width:100%;flex-wrap:wrap;gap:12px}
 @media(max-width:560px){header,main,footer{padding:12px clamp(10px,3vw,16px)}.grid,.grid.listview{grid-template-columns:minmax(0,1fr)}.hero,.info,.panel,.contact-panel,.featuredcard{padding:clamp(12px,4vw,18px)}.hero h1,.contact-title h1{font-size:clamp(27px,8vw,36px)}.featurebar{grid-template-columns:minmax(0,1fr)}.featurecontrols{justify-content:flex-start}.featuredcard{grid-template-columns:minmax(0,1fr)}.featuredcard img{grid-row:auto;height:100px}.tools input,.tools select,.cataloguebar select,.cataloguebar button{flex:1 1 100%;width:100%}.catalogstats .stat{flex-basis:100px}.app .app-art{height:90px}.brand{font-size:clamp(18px,5vw,22px)}.brand svg,.brand img{max-width:54px}.navtoggle{padding:8px 10px}.sitefooter{grid-template-columns:minmax(0,1fr)}.assetrow>div{flex:1 1 100%}.assetrow .btn{width:100%}.row>div{flex-basis:100%}.contact-title{padding:10px 0}}
 @media(max-width:350px){.brand{gap:4px}.brand svg,.brand img{max-width:42px}.navtoggle{font-size:12px}.catalogstats .stat{flex-basis:100%}.grid.listview .app{display:flex}.grid.listview .app .favorite{align-self:flex-end}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Compact card layout: reserve distinct content rows and avoid oversized blank areas. */
+#apps .grid:not(.listview){align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+#apps .app{display:flex;flex-direction:column;gap:10px;padding:16px;min-height:0;transform:none}
+#apps .app:hover{transform:none}
+#apps .apphead{display:grid;grid-template-columns:40px minmax(0,1fr) 34px;align-items:start;gap:9px}
+#apps .apphead .symbol{width:40px;height:40px;min-width:0;font-size:14px}
+#apps .apphead>div:nth-child(2){min-width:0}
+#apps .apphead h3{font-size:16px;line-height:1.35;margin:0 0 4px;letter-spacing:0}
+#apps .apphead .small{font-size:12px;line-height:1.4;white-space:normal}
+#apps .apphead .favorite{position:static;align-self:start;width:34px;min-width:0;height:34px;min-height:0;margin:0;padding:0;line-height:1;font-size:20px}
+#apps .app-description{margin:0;min-height:0;max-width:100%;line-height:1.5;font-size:14px;color:var(--ink);flex:0}
+#apps .app-art{position:static;display:block;width:100%;max-width:160px;height:76px;margin:0 auto;opacity:1;filter:none}
+#apps .app>.small{width:fit-content;max-width:100%;margin-top:auto;background:transparent;padding:0;color:var(--muted);font-size:12px;line-height:1.5}
+#apps .app .actions{margin:0;gap:8px;align-items:stretch}
+#apps .app .actions .btn{flex:1 1 100px;min-height:38px;display:flex;align-items:center;justify-content:center}
+#apps .grid.listview .app{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px 16px}
+#apps .grid.listview .apphead{grid-column:1;grid-row:1;padding:0}
+#apps .grid.listview .app-description{grid-column:1;grid-row:2}
+#apps .grid.listview .app-art{grid-column:2;grid-row:1 / span 2;align-self:center;width:100%;height:76px}
+#apps .grid.listview .app>.small,#apps .grid.listview .app .actions{grid-column:1/-1}
+#apps .grid.listview .app .actions .btn{flex:0 1 auto}
+#featured .featuredcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);min-height:0;height:auto;gap:16px;padding:16px;align-items:center}
+#featured .feature-copy{min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#featured .feature-copy h3,#featured .feature-copy p{margin:0;line-height:1.4;white-space:normal}
+#featured .feature-copy .eyebrow{line-height:1.4;letter-spacing:.5px}
+#featured .featuredcard img{width:100%;max-width:180px;height:100px;margin:auto;object-fit:contain}
+#featured .featuredots{margin:8px 0 12px}
+#apps .catalogstats .stat{padding:10px 12px;line-height:1.4}
+#apps .catalogstats .stat strong{font-size:22px}
+#apps .catalogstats .stat span{display:block}
+#apps .tools,#apps .cataloguebar{gap:8px;margin:10px 0}
+#apps .tools>* ,#apps .cataloguebar>*{padding:10px 12px}
+@media(min-width:1201px){#apps .grid:not(.listview){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#apps .grid:not(.listview){grid-template-columns:minmax(0,1fr)}#featured .featuredcard{grid-template-columns:minmax(0,1fr)}#featured .featuredcard img{grid-row:auto;height:76px}#apps .grid.listview .app{display:flex}#apps .grid.listview .app-art{display:none}#apps .apphead{grid-template-columns:40px minmax(0,1fr) 34px}#apps .catalogstats .stat{flex:1 1 100px}}
