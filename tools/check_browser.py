@@ -100,6 +100,18 @@ try:
                 page.locator(".showcase-card .service-topic").first.click()
                 require("Service topic:" in page.locator("#details").input_value(),f"{service} topic @ {width}")
                 layout(page,f"{service} showcase @ {width}")
+            for share_path in ("index.html","smart-key-fob.html","computer-repair.html","laser-engraving.html","videos.html","apps/solar-learning-studio.html"):
+                page.goto(base+share_path,wait_until="networkidle")
+                require(page.locator(".ct-social-bar").is_visible(),f"Social sharing {share_path} @ {width}")
+                require(page.locator(".ct-social-bar a").count()==5,f"Share destinations {share_path} @ {width}")
+                require(page.locator("[data-social-copy]").is_visible(),f"Copy link {share_path} @ {width}")
+                layout(page,f"Social bar {share_path} @ {width}")
+            page.goto(base+"index.html#app/solar-learning-studio",wait_until="networkidle")
+            require(page.locator(".ct-social-bar").get_attribute("data-share-url").endswith("/apps/solar-learning-studio.html"),f"Application canonical share @ {width}")
+            require("solar-learning-studio.html" in page.locator(".ct-social-facebook").get_attribute("href"),f"Facebook app link @ {width}")
+            page.evaluate("location.hash='apps'")
+            page.wait_for_function("document.querySelector('.ct-social-bar').dataset.kind==='website'")
+            require(page.locator(".ct-social-bar").get_attribute("data-share-url").endswith("/charlestech-website/"),f"Homepage canonical share @ {width}")
             ctx.close()
         browser.close()
 finally:
