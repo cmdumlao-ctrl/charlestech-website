@@ -1,0 +1,82 @@
+"""Browser regression tests using local HTTP and mocked external responses."""
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+import json
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
+Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}/"
+pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+failures = []
+def require(condition, message):
+    if not condition:
+        failures.append(message)
+
+def layout(page, label):
+    result = page.evaluate("""() => {
+      const w = document.documentElement.clientWidth;
+      const offenders = [...document.querySelectorAll('main *, header *, footer *')].filter(e=>{
+        if(e instanceof SVGElement || !e.getClientRects().length || getComputedStyle(e).visibility==='hidden')return false;
+        const r=e.getBoundingClientRect();
+        return r.width>0 && (r.right>w+2 || r.left < -2) && getComputedStyle(e).position!=='absolute';
+      }).slice(0,8).map(e=>e.tagName+'.'+(typeof e.className==='string'?e.className:''));
+      return {width:w,scroll:document.documentElement.scrollWidth,offenders};
+    }""")
+    require(result["scroll"] <= result["width"] + 2, f"{label}: document overflow {result}")
+    require(not result["offenders"], f"{label}: elements outside viewport {result}")
+
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        for width in (320, 390, 768, 1024, 1440, 1920, 3840):
+            ctx = browser.new_context(viewport={"width":width,"height":900})
+            ctx.route("https://api.github.com/**",lambda route:route.fulfill(status=200,content_type="application/json",body="[]"))
+            ctx.route("https://i.ytimg.com/**",lambda route:route.fulfill(status=200,content_type="image/svg+xml",body='<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90"/>'))
+            ctx.route("https://www.youtube-nocookie.com/**",lambda route:route.fulfill(status=200,content_type="text/html",body="<html><body>Mock player</body></html>"))
+            page=ctx.new_page()
+            errors=[]
+            page.on("pageerror",lambda error:errors.append(str(error)))
+            for path in pages:
+                errors.clear()
+                page.goto(base+path,wait_until="networkidle")
+                layout(page,f"{path} @ {width}")
+                require(not errors,f"{path} @ {width}: JavaScript errors {errors}")
+            page.goto(base+"index.html",wait_until="networkidle")
+            require(page.locator("#grid .app").count()==12, f"Catalogue @ {width}: expected 12 apps")
+            page.locator("#search").fill("Solar")
+            require(page.locator("#grid .app").count()==1,f"Search @ {width}")
+            page.locator("#resetFilters").click()
+            page.locator("#grid .favorite").first.click()
+            page.locator("#favoritesOnly").click()
+            require(page.locator("#grid .app").count()==1,f"Favorites @ {width}")
+            page.locator("#favoritesOnly").click()
+            page.locator("#viewMode").click()
+            layout(page,f"List mode @ {width}")
+            page.locator("#viewMode").click()
+            page.locator("#featureNext").click()
+            if width<=800:
+                page.locator("#navToggle").click()
+            page.locator("#theme").click()
+            require(page.locator("body.light").count()==1,f"Theme @ {width}")
+            layout(page,f"Light theme @ {width}")
+            page.goto(base+"index.html#app/solar-learning-studio",wait_until="networkidle")
+            require(page.locator("#detail").is_visible(),f"Detail view @ {width}")
+            layout(page,f"App detail @ {width}")
+            page.goto(base+"smart-key-fob.html#videos",wait_until="networkidle")
+            expected=min(6,len(json.loads((ROOT/"key-fob-videos.json").read_text())))
+            require(page.locator("#videoGrid .video-card").count()==expected,f"Shorts catalogue @ {width}")
+            if expected:
+                page.locator("#videoGrid .video-cover").first.click()
+                require(page.locator("#videoGrid iframe").count()==1,f"Inline player @ {width}")
+                layout(page,f"Inline player @ {width}")
+            ctx.close()
+        browser.close()
+finally:
+    server.shutdown()
+for f in failures: print("FAIL:",f)
+print(f"Checked {len(pages)} pages across seven viewport widths; {len(failures)} failures.")
+raise SystemExit(bool(failures))
