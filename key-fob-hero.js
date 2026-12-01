@@ -1,0 +1,1 @@
+(()=>{'use strict';const hero=document.getElementById('keyFobHero');if(!hero)return;const photo=new Image();photo.onload=()=>{hero.width=680;hero.height=850;hero.src=photo.src;hero.alt='CharlesTech digital smart LCD touchscreen key fob product design';hero.classList.add('product-photo')};photo.src='artwork/charlestech-smart-key-fob.webp';})();
