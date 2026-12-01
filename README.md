@@ -1,1 +1,37 @@
-# charlestech-website
+# CharlesTech App Center
+Public site: https://cmdumlao-ctrl.github.io/charlestech-website/
+
+## Publishing an application
+1. Build and test your signed Android APK or Windows distribution. Keep signing keys, credentials and source archives private unless intentionally released.
+2. Open https://github.com/cmdumlao-ctrl/charlestech-website/releases/new
+3. Create a tag using one of the prefixes below, followed by -v and the actual version (for example solar-learning-studio-v1.0.0). Target main.
+4. Attach only tested distribution files (.apk, .exe, .msi or Windows distribution .zip). Add compatibility, changes, and installation notes. Publish as a normal release, not a draft or prerelease.
+5. Refresh the catalogue and test the public download from a signed-out browser. Verify the SHA-256 digest if provided.
+6. For updates, use a new release tag. Retain Android package identity and signing key. Include both platform files in each release if you want both displayed on the homepage.
+
+## Supported prefixes
+solar-learning-studio
+smart-pos
+pdf-office-studio
+dj-ultimate-beat
+dj-touch
+moviedeck
+ultimate-karaoke
+network-monitor-pro
+puzzle-collection
+bios-programmer
+arduino-sketch-studio
+esp32-technician-suite
+
+## Add official screenshots
+Upload approved screenshots into screenshots/<app-prefix>/ on main. Edit site-config.json, adding the app prefix as a key under screenshots and a list of relative image paths. Example:
+```json
+{"solar-learning-studio":["screenshots/solar-learning-studio/dashboard.png"]}
+```
+Merge this into the screenshots object without deleting the advertising settings.
+
+## Advertising readiness
+site-config.json is a readiness record, not an advertising SDK. Advertising remains disabled. GitHub Pages is a software catalogue, not a commercial advertising portal. Use an approved in-app provider that accepts independent APK distribution. Verify eligibility and SDK integration, update app-specific privacy disclosures, obtain consent where required, use provider test ads, and verify payouts before enabling production ads. Never click your own live ads or incentivize invalid traffic. Do not add API secrets or payout details to this public repository.
+
+## Launch checks
+Check desktop and mobile layouts, both themes, search, filters, app links, browser back navigation, share, privacy/support links, actual download and update installation. Check API failure behavior. Verify all release assets are intended for public distribution. Actual application release and ad activation are separate steps.
