@@ -113,6 +113,12 @@ for f in pages:
         warnings.append(f"{f.relative_to(ROOT)}: missing CSP meta policy")
     if 'name="referrer"' not in source:
         warnings.append(f"{f.relative_to(ROOT)}: missing explicit referrer policy")
+# Public phone and SMS links must use the same authorized contact number.
+for name in ("index.html","contact.html","smart-key-fob.html","services.html","computer-repair.html","laser-engraving.html","videos.html"):
+    page = (ROOT / name).read_text(encoding="utf-8")
+    for scheme in ("tel","sms"):
+        if f'href="{scheme}:+16472671750"' not in page:
+            errors.append(f"{name}: missing {scheme} inquiry link")
 if not shutil.which("node"): warnings.append("Node.js unavailable; JavaScript syntax checks skipped.")
 print(f"Inspected {len(pages)} HTML pages.")
 for warning in warnings: print("WARNING:", warning)
