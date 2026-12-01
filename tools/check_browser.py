@@ -88,6 +88,18 @@ try:
             page.locator("#alcChoose").click()
             require("Red" in page.locator("#questions").input_value(),f"Inquiry finish @ {width}")
             layout(page,f"Alcantara gallery @ {width}")
+            for service in ("computer-repair.html", "laser-engraving.html"):
+                page.goto(base+service,wait_until="networkidle")
+                require(page.locator(".showcase-preview").count()==3,f"{service} showcase @ {width}")
+                for im in page.locator(".showcase-preview img").all():
+                    im.scroll_into_view_if_needed()
+                    require(im.evaluate("e=>e.complete && e.naturalWidth>0"),f"{service} illustration @ {width}")
+                page.locator(".showcase-preview").first.click()
+                require(page.locator("#showcaseDialog").is_visible(),f"{service} popup @ {width}")
+                page.locator("#showcaseClose").click()
+                page.locator(".showcase-card .service-topic").first.click()
+                require("Service topic:" in page.locator("#details").input_value(),f"{service} topic @ {width}")
+                layout(page,f"{service} showcase @ {width}")
             ctx.close()
         browser.close()
 finally:
