@@ -59,3 +59,6 @@ Run `python tools/check_site.py` from the repository root using Python 3. The au
 
 ## Smart Key Fob services
 The service page uses the official CharlesTech Shorts collection at https://www.youtube.com/@charlestech0227/shorts. Add verified individual video IDs to key-fob-videos.json as an array of objects with id and title fields. Do not add videos from unrelated channels. The vehicle enquiry form copies the details locally for manual submission via Messenger. Contact service activation remains deferred.
+
+## Automatic YouTube Shorts synchronization
+The Sync CharlesTech YouTube Shorts workflow runs on setup changes, manually, and every six hours (GitHub scheduling may be delayed). It reads public Shorts metadata from the official @charlestech0227 Shorts tab using yt-dlp flat playlist mode; no videos are downloaded. It retains the existing catalogue if extraction fails or returns no verified Shorts. YouTube may block hosted runners or change its public listing format. No API credentials are stored. Check the Actions log to confirm synchronization. A GITHUB_TOKEN-generated commit may not trigger GitHub Pages deployment; if needed, publish using an authorized manual commit or a separately configured Pages deployment workflow.
