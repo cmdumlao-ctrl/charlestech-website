@@ -1,0 +1,33 @@
+name: Refresh vehicle logos
+on:
+  push:
+    paths:
+      - 'tools/sync_vehicle_logos.py'
+      - '.github/workflows/vehicle-logos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vehicle-logo-sync
+  cancel-in-progress: false
+jobs:
+  logos:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/sync_vehicle_logos.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add car-logos
+          if ! git diff --cached --quiet; then
+            git commit -m "Cache manufacturer logos locally"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

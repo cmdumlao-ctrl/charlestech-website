@@ -1,0 +1,1 @@
+Manufacturer symbols sourced from Simple Icons (https://simpleicons.org/). Trademarks belong to their respective owners; identification only, no affiliation implied. Missing symbols fall back to manufacturer names. Cached icons are monochrome, not official full-color artwork.
