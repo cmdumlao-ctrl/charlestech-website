@@ -44,3 +44,6 @@ Check desktop and mobile layouts, both themes, search, filters, app links, brows
 
 ## Terms
 Review terms.html for suitability before public release; it is a general website terms draft, not an application license or legal review.
+
+## Developer toolkit
+Open https://cmdumlao-ctrl.github.io/charlestech-website/developer.html to generate release tags and notes, select featured applications, and prepare announcements. It loads the current configuration and exports JSON for manual commit through the authenticated GitHub editor. It is a public helper, not a secure admin portal. Contact service activation is intentionally deferred until the final stage.
