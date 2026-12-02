@@ -94,3 +94,6 @@ The Download Center includes platform-specific release history, plain-text chang
 
 ## Beta Testing Center (V23)
 The beta-testing page prepares a voluntary tester inquiry locally for manual email delivery. It does not enroll anyone in Google Play, maintain a tester database, confirm access, or publish private testing links. Review requests manually and send authorized testing instructions separately. Do not claim testers are registered until enrollment is confirmed in Play Console.
+
+## Website and application analytics (V24)
+The public, noindex Developer Toolkit displays GitHub release asset counts, separates APK, Windows installer and ZIP download totals, and exports a local CSV snapshot after a complete API response. Counts are not unique users or successful installations. Traffic, search visibility, actual performance and advertising earnings require separately authenticated provider reports; no tracking script, credentials or private statistics are added.
