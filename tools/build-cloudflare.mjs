@@ -45,6 +45,12 @@ function rewritePublicUrls(directory) {
         .replace(/(<meta\b[^>]*(?:property|name)="og:url"[^>]*content=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z)
         .replace(/(data-(?:share|home)-url=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z);
     }
+    if (entry.name.endsWith('.html')) {
+      content = content.replace(/(<script\s+type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(_,start,json,end)=>{
+        const rewrite = value => Array.isArray(value) ? value.map(rewrite) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k,v])=>[k,rewrite(v)])) : typeof value === 'string' && value.startsWith(publicBase) ? value.replace(/\.html(?=$|#)/,'') : value;
+        return start+JSON.stringify(rewrite(JSON.parse(json)))+end;
+      });
+    }
     if (entry.name === 'sitemap.xml') content = content.replace(/<loc>([^<]+)<\/loc>/g,(_,u)=>'<loc>'+clean(u)+'</loc>');
     writeFileSync(path,content);
   }
