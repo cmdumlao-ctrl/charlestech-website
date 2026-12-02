@@ -302,3 +302,20 @@ footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
 #apps #ct-recent-list a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}
 #apps #ct-recent-list a:hover{border-color:var(--accent)}
 @media(max-width:560px){#apps .ct-discovery-chips{gap:6px}#apps .ct-discovery-chips button{flex:1 1 100px}#apps #ct-recent-list a{flex:1 1 140px}}
+
+/* V14 — video discovery and aligned, responsive demonstration cards. */
+#videos .short-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:center}
+#videos .short-tools label{line-height:1.5;margin:0}
+#videos .short-tools :is(input,select,button){width:100%;min-height:44px;min-width:0;font-size:16px;line-height:1.45}
+#videos .ct-video-matches{line-height:1.6;margin:12px 0;font-size:14px}
+#videos #videoGrid{align-items:stretch;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#videos .video-card{align-self:stretch;display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px}
+#videos .video-card h3{line-height:1.5;overflow-wrap:break-word}
+#videos .video-card .video-cover{aspect-ratio:4/3;margin-top:auto}
+#videos .video-card .video-cover img{object-fit:contain}
+#videos .video-card a{line-height:1.5;min-height:44px;display:flex;align-items:center}
+#videos .video-card .ct-video-close{min-height:44px}
+#videos .video-card iframe{aspect-ratio:9/16;width:100%;height:auto}
+#videos .vehicle-card-meta strong{line-height:1.45}
+#videos #moreVideos{min-height:44px}
+@media(max-width:560px){#videos .short-tools{grid-template-columns:minmax(0,1fr)}#videos #videoGrid{grid-template-columns:minmax(0,1fr)}#videos .video-card{padding:12px}#videos .video-card .video-cover{aspect-ratio:16/10}#videos #moreVideos{width:100%}}
