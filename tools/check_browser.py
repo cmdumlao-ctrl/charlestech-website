@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}/"
-pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if ".git" not in p.parts and "cloudflare-dist" not in p.parts)
 failures = []
 def require(condition, message):
     if not condition:
@@ -117,6 +117,9 @@ try:
                 toggle.click()
                 toggle.click()
                 require(not panel.is_visible(),f"Share toggle closes {share_path} @ {width}")
+                toggle.click()
+                page.mouse.click(2,2)
+                require(not panel.is_visible(),f"Share outside click closes {share_path} @ {width}")
                 layout(page,f"Social bar {share_path} @ {width}")
             page.goto(base+"index.html#app/solar-learning-studio",wait_until="networkidle")
             require(page.locator(".ct-social-bar").get_attribute("data-share-url").endswith("/apps/solar-learning-studio.html"),f"Application canonical share @ {width}")
