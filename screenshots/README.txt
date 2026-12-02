@@ -1,0 +1,1 @@
+Place genuine, authorized application screenshots here in PNG, JPG or WebP format. Add relative paths to the screenshots mapping in site-config.json using each application slug. Do not publish personal data or unverified mockups as actual screenshots.
