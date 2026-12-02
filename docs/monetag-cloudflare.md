@@ -1,0 +1,1 @@
+Cloudflare domain verified in publisher dashboard (website ID 3604190). In-Page Push zone 12403986 is separate from GitHub zone 12399029. Both remain disabled. Existing CSP is unchanged; tests intercept provider traffic. Before live activation review provider CSP/consent requirements and perform approved live delivery verification. Do not register the verification service worker.

@@ -60,9 +60,10 @@
     "cloudflare": {
       "hostname": "charlestech-website.cmdumlao.workers.dev",
       "verificationZoneId": "12403952",
-      "verified": false,
+      "verified": true,
       "enabled": false,
-      "adZoneId": null
+      "adZoneId": "12403986",
+      "scriptUrl": "https://nap5k.com/tag.min.js"
     }
   }
 }

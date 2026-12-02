@@ -11,19 +11,28 @@ CONFIG = json.loads((ROOT / "site-config.json").read_text())
 SCRIPT = CONFIG["websiteAdvertising"]["scriptUrl"]
 assert SCRIPT == "https://nap5k.com/tag.min.js"
 assert CONFIG["websiteAdvertising"]["enabled"] is False
+assert CONFIG["websiteAdvertising"]["cloudflare"]["enabled"] is False
+assert CONFIG["websiteAdvertising"]["cloudflare"]["adZoneId"] == "12403986"
 HTML = (ROOT / "index.html").read_text()
 assert "https://nap5k.com" not in HTML, "Production CSP must stay unchanged until approval"
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}/"
 
-def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=False):
+def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=False, cloudflare=False):
+    origin = 'https://charlestech-website.cmdumlao.workers.dev/' if cloudflare else base
+    zone = '12403986' if cloudflare else '12399029'
     ctx = browser.new_context(viewport={"width": width, "height": 900}, service_workers="block")
     requests = []
     cfg = json.loads(json.dumps(CONFIG))
-    cfg["websiteAdvertising"]["enabled"] = enabled
-    if invalid:
-        cfg["websiteAdvertising"]["zoneId"] = "invalid"
+    if cloudflare:
+        cfg["websiteAdvertising"]["cloudflare"]["enabled"] = enabled
+        if invalid:
+            cfg["websiteAdvertising"]["cloudflare"]["adZoneId"] = "12399029"
+    else:
+        cfg["websiteAdvertising"]["enabled"] = enabled
+        if invalid:
+            cfg["websiteAdvertising"]["zoneId"] = "invalid"
     def route_all(route):
         url = route.request.url
         if url == SCRIPT:
@@ -33,16 +42,19 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
             else:
                 route.fulfill(status=200, content_type="application/javascript",
                               body="window.__ctMockAds=(window.__ctMockAds||0)+1;")
-        elif url == base + "index.html":
+        elif url == origin + "index.html":
             # This permission is test-only. The real production CSP is untouched.
             html = HTML.replace("script-src 'self' 'unsafe-inline';",
                                 "script-src 'self' 'unsafe-inline' https://nap5k.com;", 1)
             route.fulfill(status=200, content_type="text/html", body=html)
-        elif url.startswith(base + "site-config.json"):
+        elif url.startswith(origin + "site-config.json"):
             route.fulfill(status=500 if bad_config else 200, content_type="application/json",
                           body=json.dumps(cfg))
         elif url.startswith("https://api.github.com/"):
             route.fulfill(status=200, content_type="application/json", body="[]")
+        elif cloudflare and url.startswith(origin):
+            response = route.fetch(url=base + url[len(origin):])
+            route.fulfill(response=response)
         elif url.startswith(base):
             route.continue_()
         else:
@@ -50,7 +62,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
     ctx.route("**/*", route_all)
     page = ctx.new_page()
     try:
-        page.goto(base + "index.html", wait_until="networkidle")
+        page.goto(origin + "index.html", wait_until="networkidle")
         panel = page.locator("#ct-website-ad-preferences")
         assert not requests, "Provider requested before consent"
         if not enabled or invalid or bad_config:
@@ -70,7 +82,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
         if fail:
             panel.get_by_role("status").filter(has_text="Advertising unavailable").wait_for()
         else:
-            page.locator('script[data-zone="12399029"]').wait_for(state="attached")
+            page.locator(f'script[data-zone="{zone}"]').wait_for(state="attached")
             page.wait_for_load_state("networkidle")
             assert page.evaluate("window.__ctMockAds") == 1
         assert len(requests) == 1
@@ -97,7 +109,10 @@ try:
         exercise(browser, 390, True, invalid=True)
         exercise(browser, 390, True, fail=True)
         exercise(browser, 390, True, bad_config=True)
+        exercise(browser, 390, False, cloudflare=True)
+        exercise(browser, 390, True, cloudflare=True)
+        exercise(browser, 390, True, invalid=True, cloudflare=True)
         browser.close()
 finally:
     server.shutdown()
-print("PASS: 9 advertising fixture scenarios; no real ad requests.")
+print("PASS: 12 advertising fixture scenarios; no real ad requests.")

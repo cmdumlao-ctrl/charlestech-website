@@ -4,14 +4,24 @@
 (async function () {
   'use strict';
   const key = 'ct-website-ads-consent-v1';
+  const host = location.hostname;
+  const cloudflare = host === 'charlestech-website.cmdumlao.workers.dev';
+  const github = host === 'cmdumlao-ctrl.github.io' || host === '127.0.0.1';
+  if (!cloudflare && !github) return;
+  const expectedZone = cloudflare ? '12403986' : '12399029';
   let config;
   try {
     const response = await fetch('site-config.json', {cache:'no-store'});
     if (!response.ok) return;
     config = (await response.json()).websiteAdvertising;
+    if (cloudflare) {
+      const target = config?.cloudflare;
+      if (!target || target.hostname !== host || target.verified !== true) return;
+      config = {...config, enabled:target.enabled, zoneId:target.adZoneId, scriptUrl:target.scriptUrl};
+    }
   } catch (_) { return; }
   if (!config || config.enabled !== true || config.provider !== 'Monetag' ||
-      config.format !== 'in-page-push' || config.zoneId !== '12399029' ||
+      config.format !== 'in-page-push' || config.zoneId !== expectedZone ||
       config.scriptUrl !== 'https://nap5k.com/tag.min.js' ||
       config.consentRequired !== true) return;
   if (new URL(location.href).searchParams.get('ct-ads') === 'off') return;
@@ -41,7 +51,7 @@
     if (loaded) return;
     loaded = true;
     const s = document.createElement('script');
-    s.dataset.zone = '12399029';
+    s.dataset.zone = expectedZone;
     s.src = 'https://nap5k.com/tag.min.js';
     s.async = true;
     s.onerror = () => { status.textContent = 'Advertising unavailable. Website access is unaffected.'; };
