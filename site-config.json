@@ -47,5 +47,15 @@
       "text": "Our independent application catalogue is being prepared for public downloads. No application releases are available yet."
     }
   ],
-  "requirements": {}
+  "requirements": {},
+  "websiteAdvertising": {
+    "enabled": false,
+    "provider": "Monetag",
+    "format": "in-page-push",
+    "zoneId": "12399029",
+    "scriptUrl": "https://nap5k.com/tag.min.js",
+    "consentRequired": true,
+    "scope": "homepage",
+    "note": "Staged only; confirm project URL eligibility, provider privacy and CSP requirements before enabling."
+  }
 }
