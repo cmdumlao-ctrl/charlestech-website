@@ -69,6 +69,7 @@ try:
             layout(page,f"Light theme @ {width}")
             page.goto(base+"index.html#app/solar-learning-studio",wait_until="networkidle")
             require(page.locator("#detail").is_visible(),f"Detail view @ {width}")
+            require(page.locator("#detail h2").filter(has_text="About this application").count()==1,f"Application description @ {width}")
             layout(page,f"App detail @ {width}")
             page.goto(base+"smart-key-fob.html#videos",wait_until="networkidle")
             expected=min(6,len(json.loads((ROOT/"key-fob-videos.json").read_text())))
