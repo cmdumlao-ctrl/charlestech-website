@@ -47,6 +47,8 @@ try:
                 require(not errors,f"{path} @ {width}: JavaScript errors {errors}")
             page.goto(base+"index.html",wait_until="networkidle")
             require(page.locator("#grid .app").count()==14, f"Catalogue @ {width}: expected 14 apps")
+            if width<=560:
+                require(page.locator("#grid .app-view").first.bounding_box()["height"]>=44,f"Touch target @ {width}")
             require(page.locator("#priority-apps .ct-priority-card").count()==4,f"Priority showcase @ {width}")
             page.locator("#category").select_option("Games")
             require(page.locator("#grid .app").count()==3,f"Games filter @ {width}")
@@ -63,6 +65,9 @@ try:
             page.locator("#viewMode").click()
             page.locator("#featureNext").click()
             if width<=800:
+                page.locator("#navToggle").click()
+                page.locator("#mainNav a").first.press("Escape")
+                require(page.locator("#navToggle").get_attribute("aria-expanded")=="false",f"Mobile menu Escape @ {width}")
                 page.locator("#navToggle").click()
             page.locator("#theme").click()
             require(page.locator("body.light").count()==1,f"Theme @ {width}")
