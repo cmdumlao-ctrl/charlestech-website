@@ -33,7 +33,7 @@ for url in urls:
         assert image.startswith(BASE) and (OUT/image[len(BASE):]).is_file(),image
 assert BASE+'sitemap.xml' in (OUT/'robots.txt').read_text()
 assert '12403952' in (OUT/'sw.js').read_text()
-for private in ['.git','.github','tools','docs','integrations','wrangler.jsonc','README.md']:
+for private in ['.git','.github','tools','docs','integrations','wrangler.jsonc','README.md','developer.html','release-analytics.js','release-analytics.css','screenshot-manager.js','screenshot-manager.css','application-publishing.js','provider-review.js']:
     assert not (OUT/private).exists(),private
 cfg=json.loads((OUT/'site-config.json').read_text())
 assert cfg['websiteAdvertising']['enabled'] is False

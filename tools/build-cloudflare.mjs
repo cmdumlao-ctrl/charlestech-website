@@ -7,7 +7,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const entry of readdirSync(root, { withFileTypes: true })) {
   if (entry.isFile() && /\.(html|js|css|svg|json|txt|xml)$/.test(entry.name) &&
-      !['wrangler.json','package.json','package-lock.json'].includes(entry.name)) {
+      !['wrangler.json','package.json','package-lock.json','developer.html','release-analytics.js','release-analytics.css','screenshot-manager.js','screenshot-manager.css','application-publishing.js','provider-review.js'].includes(entry.name)) {
     copyFileSync(join(root, entry.name), join(out, entry.name));
   }
 }
