@@ -85,3 +85,6 @@ Computer repair and engraving topic buttons prefill a local inquiry. No request 
 - Publish only tested installer releases and verify download integrity and installation separately. Do not claim unpublished installers are available.
 - Direct contact submission, in-app advertising and additional providers require separate verification and approval. Do not click live ads to test monetization.
 - Verify search-console ownership, sitemap processing and indexing separately; metadata validation does not establish search rankings.
+
+## Central Download Center (V20)
+Open https://cmdumlao-ctrl.github.io/charlestech-website/downloads.html to filter all 14 apps by platform and publication status. The public release API is queried once per refresh (up to five pages). Only uploaded nonempty APK, EXE, MSI and ZIP assets linked to the official repository are displayed. A ZIP is not assumed to be an installer. Unavailable or failed release checks never generate placeholder download links.
