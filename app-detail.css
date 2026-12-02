@@ -22,3 +22,14 @@
 #detail .ct-related-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:760px){#detail .recommendations{grid-template-columns:1fr}#detail .detailtop{grid-template-columns:minmax(0,1fr) 100px}#detail .detailtop img{max-height:90px}}
 @media(max-width:400px){#detail .detailtop{grid-template-columns:1fr}#detail .detailtop img{display:none}#detail .ct-detail-tile{padding:12px}}
+
+/* V2 — concise release status and accessible in-page navigation. */
+.ct-detail-readiness{display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--accent);padding:8px 12px;margin:12px 0 4px}
+.ct-detail-readiness strong{font-size:15px}
+.ct-detail-readiness .small{font-size:13px}
+#detail .ct-detail-nav{display:flex;flex-wrap:wrap;gap:7px;padding:10px 0;margin:0 0 8px;border-bottom:1px solid var(--line)}
+#detail .ct-detail-nav button{min-height:40px;padding:8px 12px;font-size:13px;line-height:1.35;border-radius:8px}
+#detail .detailsection[tabindex]{scroll-margin-top:16px}
+#detail .detailsection[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+#detail .ct-detail-platforms .btn{display:block;margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:600px){#detail .ct-detail-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#detail .ct-detail-nav button{min-height:44px}#detail .ct-detail-nav button:last-child{grid-column:1/-1}}
