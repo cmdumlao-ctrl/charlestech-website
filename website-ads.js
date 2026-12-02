@@ -30,7 +30,7 @@
   try { choice = localStorage.getItem(key); } catch (_) {}
   const section = document.createElement('section');
   section.setAttribute('aria-label','Optional advertising preferences');
-  section.className = 'info';
+  section.className = 'ct-ad-consent';
   section.id = 'ct-website-ad-preferences';
   const label = document.createElement('p');
   label.textContent = 'Optional Monetag advertising may use browser or device information and cookies. Your choice does not affect access to downloads or content.';
@@ -54,11 +54,12 @@
     s.dataset.zone = expectedZone;
     s.src = 'https://nap5k.com/tag.min.js';
     s.async = true;
+    s.setAttribute('data-cfasync','false');
     s.onerror = () => { status.textContent = 'Advertising unavailable. Website access is unaffected.'; };
     document.head.appendChild(s);
   };
   const save = value => { try { localStorage.setItem(key,value); return true; } catch (_) { return false; } };
-  accept.onclick = () => { save('allow'); status.textContent = 'Optional ads allowed.'; load(); };
+  accept.onclick = () => { save('allow'); status.textContent = 'Optional ads allowed.'; load(); section.hidden = true; };
   decline.onclick = () => {
     const saved = save('deny');
     if (loaded) {
@@ -66,6 +67,7 @@
       location.reload(); return;
     }
     status.textContent = 'Optional ads declined.';
+    section.hidden = true;
   };
   const buttons = document.createElement('div');
   buttons.className = 'actions';
@@ -74,6 +76,8 @@
   const footer = document.querySelector('footer') || document.body;
   const settings = document.createElement('button');
   settings.type = 'button';
+  settings.id = 'ct-ads-settings';
+  settings.setAttribute('aria-controls',section.id);
   settings.textContent = 'Advertising preferences';
   settings.onclick = () => { section.hidden = false; section.scrollIntoView({block:'nearest'}); accept.focus(); };
   footer.prepend(settings);
@@ -82,6 +86,6 @@
   if (choice !== 'allow' && choice !== 'deny') {
     (document.querySelector('main') || document.body).prepend(section);
   }
-  if (choice === 'allow') { status.textContent = 'Optional ads allowed.'; load(); }
-  else if (choice === 'deny') status.textContent = 'Optional ads declined.';
+  if (choice === 'allow') { status.textContent = 'Optional ads allowed.'; load(); section.hidden = true; }
+  else if (choice === 'deny') { status.textContent = 'Optional ads declined.'; section.hidden = true; }
 })();

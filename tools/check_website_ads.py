@@ -75,25 +75,32 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2"), "Mobile overflow"
         deny.click()
         assert not requests
+        assert not panel.is_visible()
         page.reload(wait_until="networkidle")
+        page.locator("#ct-ads-settings").click()
         panel.wait_for(state="visible")
         assert not requests, "Denied preference not respected after reload"
         allow.click()
         if fail:
+            page.locator("#ct-ads-settings").click()
             panel.get_by_role("status").filter(has_text="Advertising unavailable").wait_for()
         else:
             page.locator(f'script[data-zone="{zone}"]').wait_for(state="attached")
             page.wait_for_load_state("networkidle")
             assert page.evaluate("window.__ctMockAds") == 1
         assert len(requests) == 1
+        if not panel.is_visible():
+            page.locator("#ct-ads-settings").click()
         allow.click()
         assert len(requests) == 1, "Repeated request in same page"
         assert page.locator("#grid .app").count() == 12, "Catalogue interrupted"
         page.reload(wait_until="networkidle")
+        page.locator("#ct-ads-settings").click()
         panel.wait_for(state="visible")
         assert len(requests) == 2, "Consent persistence not respected"
         deny.click()
         page.wait_for_load_state("networkidle")
+        page.locator("#ct-ads-settings").click()
         panel.wait_for(state="visible")
         assert len(requests) == 2, "Request after withdrawal"
         assert page.evaluate("localStorage.getItem('ct-website-ads-consent-v1')") == "deny"

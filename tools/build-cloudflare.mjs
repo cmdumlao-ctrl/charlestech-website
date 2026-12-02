@@ -25,7 +25,10 @@ if (cfg.websiteAdvertising?.cloudflare?.enabled === true) {
   const html = readFileSync(path,'utf8');
   const old = "script-src 'self' 'unsafe-inline';";
   if (!html.includes(old)) throw new Error('Unexpected homepage CSP');
-  writeFileSync(path,html.replace(old,"script-src 'self' 'unsafe-inline' https://nap5k.com;"));
+  const connect = "connect-src 'self' https://api.github.com https://formspree.io;";
+  if (!html.includes(connect)) throw new Error('Unexpected connect-src policy');
+  writeFileSync(path,html.replace(old,"script-src 'self' 'unsafe-inline' https://nap5k.com;")
+    .replace(connect,"connect-src 'self' https://api.github.com https://formspree.io https://my.rtmark.net https://jhnwr.com;"));
 }
 writeFileSync(join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
 console.log('Cloudflare public asset build complete. Existing canonical URLs retained during parallel-host testing.');
