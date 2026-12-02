@@ -88,3 +88,6 @@ Computer repair and engraving topic buttons prefill a local inquiry. No request 
 
 ## Central Download Center (V20)
 Open https://cmdumlao-ctrl.github.io/charlestech-website/downloads.html to filter all 14 apps by platform and publication status. The public release API is queried once per refresh (up to five pages). Only uploaded nonempty APK, EXE, MSI and ZIP assets linked to the official repository are displayed. A ZIP is not assumed to be an installer. Unavailable or failed release checks never generate placeholder download links.
+
+## Version and Update Center (V22)
+The Download Center includes platform-specific release history, plain-text changelogs and manual installed-version comparison for numeric three-part release tags. No installed software is inspected, tracked or automatically updated. Nonstandard release tags require manual comparison. Official GitHub release links remain the source of truth.
