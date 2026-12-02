@@ -6,3 +6,36 @@
 .ct-description-grid h3{font-size:16px;line-height:1.35;margin:0 0 7px}
 .ct-description-grid p{font-size:14px;line-height:1.55;margin:0;color:var(--muted,#c2d4e8)}
 @media(max-width:720px){.ct-description-grid{grid-template-columns:1fr;gap:14px}}
+
+/* V13 — service presentation and inquiry layout, scoped to public service pages. */
+.ct-service-page main{max-width:1200px}
+.ct-service-page main :is(.service-hero,.intro) h1{line-height:1.23;letter-spacing:-.025em;margin-block:10px 16px}
+.ct-service-page main :is(.service-hero,.intro) p{line-height:1.65}
+.ct-service-page main :is(.service-hero,.intro) img{object-fit:contain;min-width:0}
+.ct-service-page main :is(.actions,.cta){gap:10px;flex-wrap:wrap}
+.ct-service-page main :is(.btn,.ct-btn,.service-topic){min-height:44px;line-height:1.45;white-space:normal;overflow-wrap:break-word}
+.ct-service-page .service-grid,.ct-service-page .showcase-grid,.ct-service-page .feature-grid{align-items:stretch;gap:16px}
+.ct-service-page .service-tile{display:flex;flex-direction:column;gap:10px;padding:clamp(14px,2vw,20px)}
+.ct-service-page .service-tile :is(h3,p){margin:0;line-height:1.5}
+.ct-service-page .service-tile :is(.btn,.service-topic){margin-top:auto;display:flex;align-items:center;justify-content:center}
+.ct-service-page .showcase-info{gap:10px;padding:16px}
+.ct-service-page .showcase-info p,.ct-service-page .feature p,.ct-service-page .ct-description-grid p{line-height:1.65}
+.ct-service-page .ct-description-grid{gap:16px}
+.ct-service-page .ct-description-grid h3{line-height:1.4}
+.ct-service-page .service-quicknav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ct-service-page .service-quicknav a{flex:1 1 130px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid var(--line,#345d7d);border-radius:9px;background:var(--panel,#102a45);text-decoration:none;text-align:center;line-height:1.45}
+.ct-service-page .service-quicknav a:hover{border-color:var(--accent,#64dcff)}
+.ct-service-page .ct-inquiry-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;counter-reset:ct-step;padding:0;margin:18px 0}
+.ct-service-page .ct-inquiry-steps li{counter-increment:ct-step;display:grid;grid-template-columns:30px minmax(0,1fr);gap:5px 10px;align-content:start;margin:0;padding:14px;border:1px solid var(--line,#345d7d);border-radius:10px;background:var(--panel,#102a45)}
+.ct-service-page .ct-inquiry-steps li::before{content:counter(ct-step);display:grid;place-items:center;grid-row:1 / span 2;width:30px;height:30px;border:1px solid var(--accent,#64dcff);border-radius:8px;color:var(--accent,#64dcff);font-weight:700}
+.ct-service-page .ct-inquiry-steps strong{line-height:1.4}
+.ct-service-page .ct-inquiry-steps span{grid-column:2;font-size:14px;line-height:1.55}
+.ct-service-page #enquiry :is(input,select,textarea){max-width:100%;min-width:0;font-size:16px;line-height:1.5}
+.ct-service-page #enquiry :is(input,select){min-height:44px}
+.ct-service-page #enquiry textarea{min-height:120px;resize:vertical}
+.ct-service-page #enquiry label{line-height:1.5}
+.ct-service-page #enquiry .note{line-height:1.65}
+.ct-service-page #faq summary{padding-block:12px;line-height:1.5;cursor:pointer}
+.ct-service-page #faq details p{line-height:1.65;margin-block:6px 14px}
+@media(max-width:720px){.ct-service-page .ct-inquiry-steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ct-service-page main :is(.actions,.cta)>:is(a,button){flex:1 1 140px}.ct-service-page .service-grid,.ct-service-page .showcase-grid{grid-template-columns:minmax(0,1fr)}.ct-service-page .service-quicknav a{flex:1 1 110px}.ct-service-page .ct-inquiry-steps li{padding:12px}}
