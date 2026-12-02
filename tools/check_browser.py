@@ -47,6 +47,7 @@ try:
                 if path.startswith("apps/"):
                     require(page.locator("#download-platforms .ct-download-card").count()>=1,f"Platform download cards {path} @ {width}")
                     require(page.locator("#download-platforms a.btn").count()==0,f"No fictitious downloads {path} @ {width}")
+                    require(page.locator("#screenshots").count()==1,f"Screenshot gallery {path} @ {width}")
                 require(not errors,f"{path} @ {width}: JavaScript errors {errors}")
             page.goto(base+"index.html",wait_until="networkidle")
             require(page.locator("#grid .app").count()==14, f"Catalogue @ {width}: expected 14 apps")
