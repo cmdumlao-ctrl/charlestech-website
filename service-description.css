@@ -1,0 +1,8 @@
+/* Compact, accessible service information panels */
+.ct-service-description{margin:18px 0;padding:clamp(14px,2.5vw,24px);border:1px solid var(--line,#285d87);border-radius:16px;background:var(--panel,#0b2340);color:var(--ink,#eff6ff)}
+.ct-service-description h2{margin:0 0 14px;font-size:clamp(19px,2.3vw,26px);line-height:1.25}
+.ct-description-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ct-description-grid article{min-width:0;border-top:2px solid var(--accent,#53dcff);padding:12px 4px 0;overflow-wrap:anywhere}
+.ct-description-grid h3{font-size:16px;line-height:1.35;margin:0 0 7px}
+.ct-description-grid p{font-size:14px;line-height:1.55;margin:0;color:var(--muted,#c2d4e8)}
+@media(max-width:720px){.ct-description-grid{grid-template-columns:1fr;gap:14px}}
