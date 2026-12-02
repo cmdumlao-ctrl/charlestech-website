@@ -1,0 +1,24 @@
+/* Compact integrated application detail view, shared by every catalogue entry. */
+#detail .detailtop{grid-template-columns:minmax(0,1fr) minmax(100px,220px);gap:16px;padding:10px 0}
+#detail .detailtop h1{margin:8px 0;font-size:clamp(26px,4vw,44px)}
+#detail .detailtop img{filter:none;max-height:140px}
+#detail .detailsection{padding:14px 0;margin:0}
+#detail .detailsection h2{font-size:clamp(18px,2vw,23px);margin:0 0 10px;line-height:1.3}
+#detail .detailsection h3{font-size:16px;line-height:1.35;margin:6px 0}
+#detail .detailsection p{margin:6px 0 10px;line-height:1.5}
+.ct-detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.ct-detail-platforms,.ct-detail-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0}
+.ct-detail-tile{padding:14px;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow-wrap:anywhere}
+.ct-detail-tile .eyebrow{font-size:11px;letter-spacing:.6px}
+.ct-download-unavailable{width:100%;min-height:40px;opacity:.65;cursor:not-allowed}
+.ct-feature-number{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;color:var(--accent);font-weight:700}
+#detail .reqcard{padding:12px}
+#detail .recommendations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#detail .ct-related-card{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);text-decoration:none;color:var(--ink);min-width:0}
+#detail .ct-related-card img{width:60px;height:auto;flex:none;object-fit:contain}
+#detail .ct-related-card div{min-width:0}
+#detail .ct-related-card strong{font-size:14px;line-height:1.35;display:block}
+#detail .ct-related-card:hover{border-color:var(--accent)}
+#detail .ct-related-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){#detail .recommendations{grid-template-columns:1fr}#detail .detailtop{grid-template-columns:minmax(0,1fr) 100px}#detail .detailtop img{max-height:90px}}
+@media(max-width:400px){#detail .detailtop{grid-template-columns:1fr}#detail .detailtop img{display:none}#detail .ct-detail-tile{padding:12px}}
