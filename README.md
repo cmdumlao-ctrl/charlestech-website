@@ -1,5 +1,6 @@
 # CharlesTech App Center
-Public site: https://cmdumlao-ctrl.github.io/charlestech-website/
+Primary public site: https://charlestech-website.cmdumlao.workers.dev/
+GitHub Pages backup: https://cmdumlao-ctrl.github.io/charlestech-website/
 
 ## Publishing an application
 1. Build and test your signed Android APK or Windows distribution. Keep signing keys, credentials and source archives private unless intentionally released.
@@ -19,6 +20,8 @@ moviedeck
 ultimate-karaoke
 network-monitor-pro
 puzzle-collection
+arcade-collection
+ct-arcade
 bios-programmer
 arduino-sketch-studio
 esp32-technician-suite
@@ -31,7 +34,7 @@ Upload approved screenshots into screenshots/<app-prefix>/ on main. Edit site-co
 Merge this into the screenshots object without deleting the advertising settings.
 
 ## Advertising readiness
-site-config.json is a readiness record, not an advertising SDK. Advertising remains disabled. GitHub Pages is a software catalogue, not a commercial advertising portal. Use an approved in-app provider that accepts independent APK distribution. Verify eligibility and SDK integration, update app-specific privacy disclosures, obtain consent where required, use provider test ads, and verify payouts before enabling production ads. Never click your own live ads or incentivize invalid traffic. Do not add API secrets or payout details to this public repository.
+site-config.json is a readiness record, not an advertising SDK. In-app advertising remains disabled; the Cloudflare homepage has a separate optional Monetag pilot. GitHub Pages is a software catalogue, not a commercial advertising portal. Use an approved in-app provider that accepts independent APK distribution. Verify eligibility and SDK integration, update app-specific privacy disclosures, obtain consent where required, use provider test ads, and verify payouts before enabling production ads. Never click your own live ads or incentivize invalid traffic. Do not add API secrets or payout details to this public repository.
 
 ## Launch checks
 Check desktop and mobile layouts, both themes, search, filters, app links, browser back navigation, share, privacy/support links, actual download and update installation. Check API failure behavior. Verify all release assets are intended for public distribution. Actual application release and ad activation are separate steps.
@@ -49,7 +52,7 @@ Review terms.html for suitability before public release; it is a general website
 Open https://cmdumlao-ctrl.github.io/charlestech-website/developer.html to generate release tags and notes, select featured applications, and prepare announcements. It loads the current configuration and exports JSON for manual commit through the authenticated GitHub editor. It is a public helper, not a secure admin portal. Contact service activation is intentionally deferred until the final stage.
 
 ## Compatibility and indexing
-The requirements object in site-config.json accepts verified requirement text keyed by application prefix, then by Android or Windows. Example: {"solar-learning-studio":{"Android":"Verified minimum OS and device requirements here"}}. Leave unverified requirements empty. The sitemap lists standalone public pages, including twelve permanent application landing pages under apps/. The older hash-based detail views remain available for full release history and screenshots. Submit the sitemap to Search Console only after verifying ownership if desired. The developer toolkit is excluded from indexing by its noindex meta tag, not protected by authentication.
+The requirements object in site-config.json accepts verified requirement text keyed by application prefix, then by Android or Windows. Example: {"solar-learning-studio":{"Android":"Verified minimum OS and device requirements here"}}. Leave unverified requirements empty. The sitemap lists standalone public pages, including fourteen permanent application landing pages under apps/. The older hash-based detail views remain available for full release history and screenshots. Submit the sitemap to Search Console only after verifying ownership if desired. The developer toolkit is excluded from indexing by its noindex meta tag, not protected by authentication.
 
 ## Permanent application links
 Share https://cmdumlao-ctrl.github.io/charlestech-website/apps/<app-prefix>.html. Each page fetches public GitHub releases and includes unique metadata. Keep these pages, the main catalogue and sitemap synchronized when adding applications.
@@ -71,3 +74,14 @@ Computer repair and engraving topic buttons prefill a local inquiry. No request 
 
 ## Production asset checks
 `python tools/check_assets.py` reports static asset sizes and enforces core page/script budgets. `python tools/check_site.py` validates generated social image dimensions and format. These are static checks, not measured load times or a full security audit. Social sharing caches may need refreshing after deployment.
+
+## V19 production release checklist
+- Run the Website quality checks workflow and require both static-audit and browser-audit to pass for the exact revision being released.
+- Confirm GitHub Pages deployment and the Cloudflare deployment separately; a generated Cloudflare build is not proof of live deployment.
+- Run source checks before building: python tools/check_site.py; python tools/check_assets.py; python tools/check_security.py; python tools/check_seo.py.
+- Generate the Cloudflare artifact using node tools/build-cloudflare.mjs, then run python tools/check_cloudflare.py and python tools/check_links.py.
+- Run python tools/check_website_ads.py and python tools/check_browser.py with Playwright and Chromium installed. These tests mock external advertising and API traffic.
+- Manually verify real Android/iOS and desktop browsers, theme contrast, text spacing, YouTube playback, email handoff and consent withdrawal.
+- Publish only tested installer releases and verify download integrity and installation separately. Do not claim unpublished installers are available.
+- Direct contact submission, in-app advertising and additional providers require separate verification and approval. Do not click live ads to test monetization.
+- Verify search-console ownership, sitemap processing and indexing separately; metadata validation does not establish search rankings.

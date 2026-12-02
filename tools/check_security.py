@@ -20,7 +20,7 @@ class Audit(HTMLParser):
             u=urlsplit(a['src'])
             if u.scheme or u.netloc: errors.append(f'Unexpected external script: {a["src"]}')
 for p in ROOT.rglob('*.html'):
-    if '.git' in p.parts: continue
+    if any(part in p.relative_to(ROOT).parts for part in ('.git','cloudflare-dist')): continue
     parser=Audit()
     parser.feed(p.read_text(encoding='utf-8'))
     if p.name!='404.html':

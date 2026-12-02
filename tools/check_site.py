@@ -34,7 +34,7 @@ class Page(HTMLParser):
 
 pages = {}
 for f in sorted(ROOT.rglob("*.html")):
-    if ".git" in f.parts: continue
+    if any(part in f.relative_to(ROOT).parts for part in (".git", "cloudflare-dist")): continue
     p = Page()
     source = f.read_text(encoding="utf-8")
     p.feed(source)

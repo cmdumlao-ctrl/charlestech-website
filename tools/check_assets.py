@@ -4,7 +4,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 rows=[]
 for f in sorted(ROOT.rglob("*")):
-    if not f.is_file() or ".git" in f.parts: continue
+    if not f.is_file() or any(part in f.relative_to(ROOT).parts for part in (".git", "cloudflare-dist")): continue
     if f.suffix.lower() not in (".html",".css",".js",".svg",".webp",".png",".json"): continue
     if f.relative_to(ROOT).as_posix().startswith("artwork/artwork/"): continue
     rows.append({"path":f.relative_to(ROOT).as_posix(),"bytes":f.stat().st_size})
