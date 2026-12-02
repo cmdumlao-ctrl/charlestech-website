@@ -163,3 +163,52 @@ body.light :where(a,button,input,select,textarea,summary,[tabindex]):focus-visib
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @media(forced-colors:active){:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid Highlight;outline-offset:3px}.ct-skip-main{border:2px solid LinkText}.ct-detail-tile,.ct-related-card{border:1px solid CanvasText}}
 @media(pointer:coarse){#apps .app-title-row .favorite{width:44px;height:44px}#apps .app-title-row{grid-template-columns:38px minmax(0,1fr) 44px}#apps .app-buttons .btn{min-height:44px}}
+
+/* V8 — consistent typography, natural wrapping and comfortable reading rhythm. */
+body{line-height:1.65}
+main :where(h1,h2,h3,h4){word-break:normal;overflow-wrap:break-word;text-wrap:balance}
+main :where(h1){line-height:1.2;letter-spacing:-.025em;margin-block:.45em .55em}
+main :where(h2){line-height:1.32;letter-spacing:-.012em;margin-block:.8em .45em}
+main :where(h3,h4){line-height:1.4;letter-spacing:normal;margin-block:.65em .35em}
+main :where(p,li,dd){line-height:1.65;word-spacing:normal;overflow-wrap:break-word}
+main :where(p){margin-block:.65em .9em}
+main :where(ul,ol){padding-inline-start:1.5em;margin-block:.65em 1em}
+main :where(li+li){margin-block-start:.35em}
+main :where(p:last-child,ul:last-child,ol:last-child){margin-block-end:0}
+main :where(.eyebrow,.tag,.small,label,summary){line-height:1.5}
+main :where(.eyebrow,.tag){letter-spacing:.045em}
+header nav a{line-height:1.45;overflow-wrap:break-word;white-space:normal}
+header .brand{line-height:1.25;letter-spacing:-.02em}
+.hero h1{line-height:1.2;letter-spacing:-.025em;margin-block:12px 16px}
+.hero p{line-height:1.65;margin-block:10px 18px}
+#apps h2{line-height:1.3;margin-bottom:8px}
+#apps .app.app-v4 .app-title-block h3{line-height:1.4;margin-bottom:6px}
+#apps .app.app-v4 .app-summary{font-size:14px;line-height:1.65;margin:0}
+#apps .app.app-v4 .app-platform,#apps .app.app-v4 .app-status{line-height:1.5}
+#featured .feature-copy h3{line-height:1.35}
+#featured .feature-copy p{line-height:1.6}
+#detail .detailtop h1{line-height:1.2}
+#detail .detailsection p{line-height:1.65;margin-block:8px 12px}
+#detail .detailsection h2{line-height:1.35}
+#detail .detailsection h3{line-height:1.4}
+.ct-description-grid p,.service-tile p,.newsitem p,.ct-download-card p,.ct-download-history p{line-height:1.65}
+.ct-download-file .btn,.ct-download-hash,.assetrow strong,.reqcard p{overflow-wrap:anywhere}
+.ct-download-file .btn{line-height:1.45}
+.sitefooter h3{line-height:1.4;margin-bottom:10px}
+.sitefooter a{line-height:1.5;margin-block:8px}
+.contact-form :where(label,legend){line-height:1.5}
+.contact-form :where(input,textarea,select){line-height:1.5}
+:where(button,.btn){line-height:1.45;overflow-wrap:break-word}
+@media(max-width:560px){
+  .hero h1{line-height:1.23;letter-spacing:-.02em}
+  .hero p{font-size:15px;line-height:1.65}
+  #apps .app.app-v4 .app-summary{font-size:14px;line-height:1.6}
+  #apps .app.app-v4 .app-title-block h3{font-size:16px;line-height:1.4}
+  header nav.open a{line-height:1.45}
+  .sitefooter a{margin-block:9px}
+}
+@media(max-width:350px){
+  #apps .app.app-v4{grid-template-columns:minmax(0,1fr)}
+  #apps .app.app-v4 .app-visual{grid-column:1;grid-row:auto}
+  #apps .app.app-v4 .app-summary{grid-column:1;grid-row:auto}
+}
