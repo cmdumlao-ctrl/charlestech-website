@@ -252,3 +252,39 @@ footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
  footer .ct-phone-actions a{flex:1 1 100px}
 }
 @media(max-width:350px){#priority-apps .ct-priority-card{grid-template-columns:minmax(0,1fr)}#priority-apps .ct-priority-card img{width:100%;height:90px;max-height:none}#apps .grid:not(.listview) .app.app-v4 .app-visual{aspect-ratio:2 / 1}}
+
+/* V10 — homepage hierarchy and navigation, scoped to App Center. */
+.ct-home-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;padding-block:16px}
+.ct-home-header .brand{justify-self:start}
+.ct-home-header #mainNav{grid-column:1/-1;display:flex;justify-content:flex-start;align-items:center;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.ct-home-header #mainNav a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:9px;font-size:14px;line-height:1.45;text-decoration:none}
+.ct-home-header #mainNav a:first-child{border-color:var(--line);background:var(--panel);padding-bottom:8px}
+.ct-home-header #mainNav a:hover{border-color:var(--line);background:var(--panel)}
+.ct-home-header #theme{margin-left:auto;min-height:44px}
+.ct-home-header + main .hero{gap:clamp(18px,3vw,36px);padding:clamp(20px,3.4vw,48px)}
+.ct-home-header + main .hero h1{font-size:clamp(30px,4vw,57px);line-height:1.2;max-width:18ch}
+.ct-home-header + main .hero .actions{gap:10px}
+.ct-home-header + main .hero .actions>*{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.ct-home-header + main .spotlight{min-width:0;padding:clamp(14px,2vw,24px)}
+.ct-home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.ct-home-shortcuts a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;min-width:0;line-height:1.45}
+.ct-home-shortcuts a:hover{border-color:var(--accent)}
+.ct-home-shortcuts strong{font-size:15px;line-height:1.4}
+.ct-home-shortcuts span{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:900px){.ct-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+ .ct-home-header{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .ct-home-header .navtoggle{display:block;min-height:44px}
+ .ct-home-header #mainNav{display:none;width:100%;padding:10px 0}
+ .ct-home-header #mainNav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ct-home-header #mainNav.open a{border:1px solid var(--line);font-size:14px}
+ .ct-home-header #theme{margin:0;grid-column:1/-1}
+}
+@media(max-width:560px){
+ .ct-home-header + main .hero h1{font-size:clamp(28px,7.8vw,38px);max-width:none}
+ .ct-home-header + main .hero .actions>*{flex:1 1 140px}
+ .ct-home-shortcuts{gap:8px;margin-top:12px}
+ .ct-home-shortcuts a{padding:12px}
+ .ct-home-shortcuts strong{font-size:14px}
+}
+@media(max-width:350px){.ct-home-shortcuts{grid-template-columns:1fr}.ct-home-header #mainNav.open{grid-template-columns:1fr}}
