@@ -319,3 +319,18 @@ footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
 #videos .vehicle-card-meta strong{line-height:1.45}
 #videos #moreVideos{min-height:44px}
 @media(max-width:560px){#videos .short-tools{grid-template-columns:minmax(0,1fr)}#videos #videoGrid{grid-template-columns:minmax(0,1fr)}#videos .video-card{padding:12px}#videos .video-card .video-cover{aspect-ratio:16/10}#videos #moreVideos{width:100%}}
+
+/* V15 — guided customer support and feedback. */
+.ct-support-page .ct-support-topics{margin:20px 0}
+.ct-support-page .ct-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ct-support-page .ct-support-topic{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:88px;padding:16px;text-align:left;border:1px solid var(--line);background:var(--panel);line-height:1.45}
+.ct-support-page .ct-support-topic strong{font-size:16px}
+.ct-support-page .ct-support-topic span{color:var(--muted);font-size:14px;line-height:1.55}
+.ct-support-page .ct-support-topic[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ct-support-page .ct-support-details{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;min-width:0}
+.ct-support-page .ct-support-details legend{font-weight:650;padding:0 6px;line-height:1.45}
+.ct-support-page .ct-support-details[hidden]{display:none}
+.ct-support-page .ct-support-details input,.ct-support-page .ct-support-details select{min-height:44px;font-size:16px}
+.ct-support-page .contact-title p,.ct-support-page .contact-panel p{line-height:1.65}
+@media(max-width:800px){.ct-support-page .ct-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ct-support-page .ct-support-grid{grid-template-columns:minmax(0,1fr)}.ct-support-page .ct-support-topic{min-height:64px;padding:12px}}
