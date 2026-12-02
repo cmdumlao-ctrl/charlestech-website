@@ -56,6 +56,13 @@
     "scriptUrl": "https://nap5k.com/tag.min.js",
     "consentRequired": true,
     "scope": "homepage",
-    "note": "Staged only; confirm project URL eligibility, provider privacy and CSP requirements before enabling."
+    "note": "Staged only; confirm project URL eligibility, provider privacy and CSP requirements before enabling.",
+    "cloudflare": {
+      "hostname": "charlestech-website.cmdumlao.workers.dev",
+      "verificationZoneId": "12403952",
+      "verified": false,
+      "enabled": false,
+      "adZoneId": null
+    }
   }
 }

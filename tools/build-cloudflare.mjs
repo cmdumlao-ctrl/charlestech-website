@@ -14,6 +14,8 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
 for (const dir of ['apps','artwork','car-logos']) {
   cpSync(join(root,dir),join(out,dir),{recursive:true});
 }
+// Publish the Cloudflare-specific Monetag verification file without registering it.
+copyFileSync(join(root,'integrations','monetag-cloudflare','sw.js'),join(out,'sw.js'));
 for (const file of ['index.html','404.html','site-config.json','website-ads.js','website-privacy.html']) {
   if (!existsSync(join(out,file))) throw new Error('Missing public asset: '+file);
 }
