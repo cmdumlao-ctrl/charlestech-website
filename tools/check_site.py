@@ -32,6 +32,15 @@ class Page(HTMLParser):
         for key in ("href", "src"):
             if attrs.get(key): self.links.append(attrs[key])
 
+# Owner tooling must not be republished on GitHub Pages or in public builds.
+private_names = {"developer.html", "release-analytics.js", "release-analytics.css",
+                 "screenshot-manager.js", "screenshot-manager.css",
+                 "application-publishing.js", "provider-review.js"}
+for f in ROOT.rglob("*"):
+    if any(part in f.relative_to(ROOT).parts for part in (".git", "cloudflare-dist")):
+        continue
+    if f.is_file() and f.name in private_names:
+        errors.append(f"Owner-only toolkit asset in public source: {f.relative_to(ROOT)}")
 pages = {}
 for f in sorted(ROOT.rglob("*.html")):
     if any(part in f.relative_to(ROOT).parts for part in (".git", "cloudflare-dist")): continue
@@ -57,6 +66,8 @@ for f in sorted(ROOT.rglob("*.html")):
 for f, p in pages.items():
     for link in p.links:
         u = urlsplit(link)
+        if Path(unquote(u.path)).name in private_names:
+            errors.append(f"{f.relative_to(ROOT)}: public link to owner toolkit asset {link}")
         if u.scheme or u.netloc or not u.path and not u.fragment: continue
         target = (f.parent / unquote(u.path)).resolve() if u.path else f
         if target.is_dir(): target = target / "index.html"
