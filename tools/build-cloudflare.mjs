@@ -1,6 +1,6 @@
 // Build a public-only Cloudflare asset directory. No dependencies required.
 import { readdirSync, mkdirSync, rmSync, copyFileSync, cpSync, existsSync, writeFileSync, readFileSync } from 'node:fs';
-import { resolve, join, relative } from 'node:path';
+import { resolve, join, relative, sep } from 'node:path';
 const root = process.cwd();
 const out = resolve(root, 'cloudflare-dist');
 rmSync(out, { recursive: true, force: true });
@@ -38,7 +38,7 @@ function rewritePublicUrls(directory) {
     const clean = url => url.startsWith(publicBase) ? url.replace(/\/index\.html$/, '/').replace(/\.html$/, '') : url;
     if (entry.name.endsWith('.html')) {
       if(entry.name !== '404.html' && !/<link\b[^>]*rel=["']canonical["']/i.test(content)) {
-        const canonical=clean(publicBase+relative(out,path).split('\\\\').join('/'));
+        const canonical=clean(publicBase+relative(out,path).split(sep).join('/'));
         content=content.replace(/<\/head>/i,'<link rel="canonical" href="'+canonical+'"></head>');
       }
       content = content.replace(/(<link\b[^>]*rel="canonical"[^>]*href=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z)

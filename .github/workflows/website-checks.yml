@@ -22,6 +22,7 @@ jobs:
       - run: python tools/check_seo.py
       - run: node tools/build-cloudflare.mjs
       - run: python tools/check_cloudflare.py
+      - run: python tools/check_links.py
   browser-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

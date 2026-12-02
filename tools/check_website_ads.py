@@ -86,8 +86,12 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
             panel.get_by_role("status").filter(has_text="Advertising unavailable").wait_for()
         else:
             page.locator(f'script[data-zone="{zone}"]').wait_for(state="attached")
-            page.wait_for_load_state("networkidle")
-            assert page.evaluate("window.__ctMockAds") == 1
+            # Wait for execution, not merely insertion of an async script.
+            from time import monotonic, sleep
+            deadline = monotonic() + 8
+            while page.evaluate("window.__ctMockAds || 0") != 1 and monotonic() < deadline:
+                page.wait_for_timeout(100)
+            assert page.evaluate("window.__ctMockAds") == 1, "Mock provider did not execute"
         assert len(requests) == 1
         if not panel.is_visible():
             page.locator("#ct-ads-settings").click()
