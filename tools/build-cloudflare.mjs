@@ -32,6 +32,8 @@ function rewritePublicUrls(directory) {
     if (!/\.(html|xml|txt|js)$/.test(entry.name) || entry.name === 'sw.js') continue;
     let content = readFileSync(path,'utf8');
     content = content.split(previousBase).join(publicBase);
+    // Preserve the explicit GitHub-hosted backup link in the Cloudflare build.
+    if (entry.name.endsWith('.html')) content = content.replace(/href="https:\/\/charlestech-website\.cmdumlao\.workers\.dev\/" data-github-website="true"/g, 'href="'+previousBase+'" data-github-website="true"');
     // The Worker serves extensionless canonical routes with auto-trailing-slash handling.
     // Keep existing .html links for backwards compatibility; canonical metadata and sitemap
     // use the extensionless destination.
