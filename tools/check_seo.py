@@ -17,7 +17,7 @@ class Metadata(HTMLParser):
         if tag=='meta':
             self.meta[a.get('property',a.get('name',''))]=a.get('content','')
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a.get('href'))
-pages=['index.html','downloads.html','about.html','contact.html','website-privacy.html','terms.html','privacy.html','services.html','smart-key-fob.html','computer-repair.html','laser-engraving.html','videos.html']+[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'apps').glob('*.html'))]
+pages=['index.html','downloads.html','beta-testing.html','about.html','contact.html','website-privacy.html','terms.html','privacy.html','services.html','smart-key-fob.html','computer-repair.html','laser-engraving.html','videos.html']+[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'apps').glob('*.html'))]
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]
 if len(set(urls))!=len(urls): errors.append('Duplicate sitemap URLs')

@@ -91,3 +91,6 @@ Open https://cmdumlao-ctrl.github.io/charlestech-website/downloads.html to filte
 
 ## Version and Update Center (V22)
 The Download Center includes platform-specific release history, plain-text changelogs and manual installed-version comparison for numeric three-part release tags. No installed software is inspected, tracked or automatically updated. Nonstandard release tags require manual comparison. Official GitHub release links remain the source of truth.
+
+## Beta Testing Center (V23)
+The beta-testing page prepares a voluntary tester inquiry locally for manual email delivery. It does not enroll anyone in Google Play, maintain a tester database, confirm access, or publish private testing links. Review requests manually and send authorized testing instructions separately. Do not claim testers are registered until enrollment is confirmed in Play Console.
