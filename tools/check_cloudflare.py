@@ -43,4 +43,7 @@ assert 'https://nap5k.com' in html and 'https://my.rtmark.net https://jhnwr.com'
 assert 'aichouphaugn.com' not in html
 assert 'https://nap5k.com' not in (ROOT/'index.html').read_text()
 assert OLD in (ROOT/'sitemap.xml').read_text()
+assert 'href="'+OLD+'" data-github-website="true"' in html
+assert 'href="developer.html"' not in html
+assert 'CharlesTech promotional artwork</a>' not in html
 print(f'Cloudflare artifact checks passed: {len(urls)} URLs, public assets, host isolation and advertising policy.')
