@@ -212,3 +212,43 @@ header .brand{line-height:1.25;letter-spacing:-.02em}
   #apps .app.app-v4 .app-visual{grid-column:1;grid-row:auto}
   #apps .app.app-v4 .app-summary{grid-column:1;grid-row:auto}
 }
+
+/* V9 — marketplace alignment, responsive controls and stable visual rhythm. */
+#priority-apps .ct-priority-grid{align-items:stretch;gap:clamp(12px,1.5vw,18px)}
+#priority-apps .ct-priority-card{gap:12px;padding:clamp(14px,1.5vw,20px);min-height:0}
+#priority-apps .ct-priority-card>div{min-width:0;gap:6px;align-items:stretch}
+#priority-apps .ct-priority-card h3{margin:0;line-height:1.4;overflow-wrap:break-word}
+#priority-apps .ct-priority-card p{margin:0 0 8px;line-height:1.65}
+#priority-apps .ct-priority-card .btn{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center}
+#priority-apps .ct-priority-card img{height:110px;object-fit:contain;object-position:center}
+#apps .grid:not(.listview){gap:clamp(12px,1.6vw,20px)}
+#apps .grid:not(.listview) .app.app-v4{height:100%;gap:14px}
+#apps .grid:not(.listview) .app.app-v4 .app-visual{min-height:0;aspect-ratio: 2 / 1}
+#apps .grid:not(.listview) .app.app-v4 .app-illustration{width:100%;height:100%;max-width:180px;max-height:100%;object-fit:contain}
+#apps .app.app-v4 .app-bottom{padding-top:12px;gap:10px}
+#apps .app-buttons .btn{min-height:44px;padding:10px 12px;line-height:1.45}
+#apps .tools,#apps .cataloguebar{align-items:stretch;gap:10px}
+#apps .tools :is(input,select),#apps .cataloguebar :is(button,select){min-height:44px}
+#key-service .service-grid{align-items:stretch;gap:16px}
+#key-service .service-tile{gap:12px;padding:clamp(16px,2vw,22px)}
+#key-service .service-tile .btn{min-height:44px;display:flex;align-items:center;justify-content:center}
+#featured .featuredots{gap:10px}
+#featured .featuredots button{min-width:36px;min-height:36px}
+footer .ct-phone-panel{gap:16px}
+footer .ct-phone-panel>div{min-width:0}
+footer .ct-phone-panel p{line-height:1.65;margin-block:6px 0}
+footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(min-width:851px){#apps .grid:not(.listview) .app-title-row{min-height:78px}}
+@media(max-width:850px){#priority-apps .ct-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ #priority-apps .ct-priority-grid{grid-template-columns:minmax(0,1fr)}
+ #priority-apps .ct-priority-card{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:start;gap:12px}
+ #priority-apps .ct-priority-card img{width:100%;height:auto;max-height:90px}
+ #apps .grid:not(.listview) .app.app-v4{gap:12px;height:auto}
+ #apps .grid:not(.listview) .app.app-v4 .app-visual{aspect-ratio:1 / 1;align-self:start}
+ #apps .grid:not(.listview) .app.app-v4 .app-illustration{width:100%;height:auto}
+ #featured .featuredots button{min-width:44px;min-height:44px}
+ footer .ct-phone-actions{width:100%}
+ footer .ct-phone-actions a{flex:1 1 100px}
+}
+@media(max-width:350px){#priority-apps .ct-priority-card{grid-template-columns:minmax(0,1fr)}#priority-apps .ct-priority-card img{width:100%;height:90px;max-height:none}#apps .grid:not(.listview) .app.app-v4 .app-visual{aspect-ratio:2 / 1}}
