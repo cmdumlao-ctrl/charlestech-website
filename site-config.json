@@ -3,7 +3,30 @@
     "enabled": false,
     "provider": null,
     "placement": "in-app",
-    "note": "No advertising SDK or website advertising script enabled. Confirm provider eligibility, privacy disclosures and consent before activating."
+    "note": "Development only. No advertising SDK or remote ad execution enabled. Require provider approval, release privacy review, and explicit per-platform activation.",
+    "requestedProvider": "Monetag",
+    "startup": {
+      "frequency": "once-per-cold-launch",
+      "skippableRequired": true,
+      "loadTimeoutMs": 2500,
+      "adFreeEditions": [
+        "pro",
+        "white-label"
+      ],
+      "failOpen": true
+    },
+    "platforms": {
+      "android": {
+        "approved": false,
+        "enabled": false,
+        "zoneId": null
+      },
+      "windows": {
+        "approved": false,
+        "enabled": false,
+        "zoneId": null
+      }
+    }
   },
   "screenshots": {},
   "contact": {
