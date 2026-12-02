@@ -7,7 +7,10 @@
   const host = location.hostname;
   const cloudflare = host === 'charlestech-website.cmdumlao.workers.dev';
   const github = host === 'cmdumlao-ctrl.github.io' || host === '127.0.0.1';
+  // Enforce Cloudflare-only production placement independently of configuration.
   if (!cloudflare && !github) return;
+  if (host === 'cmdumlao-ctrl.github.io') return;
+  if (!['/','/index.html','/index','/charlestech-website/','/charlestech-website/index.html'].includes(location.pathname)) return;
   const expectedZone = cloudflare ? '12403986' : '12399029';
   let config;
   try {
@@ -18,6 +21,7 @@
     finally { clearTimeout(timeout); }
     if (!response.ok) return;
     config = (await response.json()).websiteAdvertising;
+    if (config?.scope !== 'homepage') return;
     if (cloudflare) {
       const target = config?.cloudflare;
       if (!target || target.hostname !== host || target.verified !== true) return;

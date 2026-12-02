@@ -100,3 +100,6 @@ The public, noindex Developer Toolkit displays GitHub release asset counts, sepa
 
 ## News and Technical Learning Center (V27)
 learning.html contains original introductory technical guides and reads official announcements from site-config.json. Guides are educational, not service guarantees or verified application features. Announcements use their supplied dates and do not imply installer publication. Add or edit announcements using the existing Developer Toolkit and review before committing.
+
+## Monetization management (V28)
+The public Developer Toolkit checks eight published configuration conditions and prepares provider review checklists without changing settings. GitHub Pages is explicitly excluded from production ad loading. The Cloudflare homepage remains the only intended production placement and requires opt-in. Revenue and provider approval are not independently verified; use authenticated provider dashboards. No credentials or new provider scripts are included.
