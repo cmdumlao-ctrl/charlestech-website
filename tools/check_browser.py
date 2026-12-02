@@ -50,6 +50,10 @@ try:
                     require(page.locator("#screenshots").count()==1,f"Screenshot gallery {path} @ {width}")
                 require(not errors,f"{path} @ {width}: JavaScript errors {errors}")
             page.goto(base+"index.html",wait_until="networkidle")
+            page.keyboard.press("Tab")
+            require(page.locator(".ct-skip-main").evaluate("e=>document.activeElement===e"),f"Keyboard skip link @ {width}")
+            page.keyboard.press("Enter")
+            require(page.locator("#main-content").evaluate("e=>document.activeElement===e"),f"Skip to main content @ {width}")
             require(page.locator("#grid .app").count()==14, f"Catalogue @ {width}: expected 14 apps")
             if width<=560:
                 require(page.locator("#grid .app-view").first.bounding_box()["height"]>=44,f"Touch target @ {width}")

@@ -1,0 +1,2 @@
+# Accessibility review
+Implemented keyboard focus visibility, a homepage skip-to-main link, coarse-pointer favorite targets, forced-colors focus treatment, and reduced-motion animation controls. Browser checks cover seven viewport widths and verify skip-link keyboard activation. This is targeted accessibility work, not certification of WCAG conformance. Manual screen-reader testing, text contrast review, and real-device verification remain necessary.
