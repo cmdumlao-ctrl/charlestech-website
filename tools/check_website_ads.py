@@ -11,10 +11,10 @@ CONFIG = json.loads((ROOT / "site-config.json").read_text())
 SCRIPT = CONFIG["websiteAdvertising"]["scriptUrl"]
 assert SCRIPT == "https://nap5k.com/tag.min.js"
 assert CONFIG["websiteAdvertising"]["enabled"] is False
-assert CONFIG["websiteAdvertising"]["cloudflare"]["enabled"] is False
+assert CONFIG["websiteAdvertising"]["cloudflare"]["enabled"] is True
 assert CONFIG["websiteAdvertising"]["cloudflare"]["adZoneId"] == "12403986"
 HTML = (ROOT / "index.html").read_text()
-assert "https://nap5k.com" not in HTML, "Production CSP must stay unchanged until approval"
+assert "https://nap5k.com" not in HTML, "GitHub source CSP must stay unchanged"
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}/"
@@ -43,7 +43,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
                 route.fulfill(status=200, content_type="application/javascript",
                               body="window.__ctMockAds=(window.__ctMockAds||0)+1;")
         elif url == origin + "index.html":
-            # This permission is test-only. The real production CSP is untouched.
+            # Simulate the Cloudflare build permission; all provider requests are intercepted.
             html = HTML.replace("script-src 'self' 'unsafe-inline';",
                                 "script-src 'self' 'unsafe-inline' https://nap5k.com;", 1)
             route.fulfill(status=200, content_type="text/html", body=html)

@@ -1,5 +1,5 @@
-/* Staged Monetag homepage integration. No network request until enabled AND opted in.
- * Activation also requires an explicit CSP update and provider review.
+/* Cloudflare-only pilot. No provider request until enabled AND opted in.
+ * Only the supplied script origin is allowed in the Cloudflare build.
  */
 (async function () {
   'use strict';
@@ -67,8 +67,21 @@
     }
     status.textContent = 'Optional ads declined.';
   };
-  section.append(label,policy,document.createElement('br'),accept,decline,status);
-  (document.querySelector('footer') || document.body).prepend(section);
+  const buttons = document.createElement('div');
+  buttons.className = 'actions';
+  buttons.append(accept,decline);
+  section.append(label,policy,buttons,status);
+  const footer = document.querySelector('footer') || document.body;
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.textContent = 'Advertising preferences';
+  settings.onclick = () => { section.hidden = false; section.scrollIntoView({block:'nearest'}); accept.focus(); };
+  footer.prepend(settings);
+  footer.prepend(section);
+  // Ask once, near the top of the main content, without blocking navigation.
+  if (choice !== 'allow' && choice !== 'deny') {
+    (document.querySelector('main') || document.body).prepend(section);
+  }
   if (choice === 'allow') { status.textContent = 'Optional ads allowed.'; load(); }
   else if (choice === 'deny') status.textContent = 'Optional ads declined.';
 })();

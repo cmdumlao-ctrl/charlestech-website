@@ -1,5 +1,5 @@
 // Build a public-only Cloudflare asset directory. No dependencies required.
-import { readdirSync, mkdirSync, rmSync, copyFileSync, cpSync, existsSync, writeFileSync } from 'node:fs';
+import { readdirSync, mkdirSync, rmSync, copyFileSync, cpSync, existsSync, writeFileSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 const root = process.cwd();
 const out = resolve(root, 'cloudflare-dist');
@@ -18,6 +18,14 @@ for (const dir of ['apps','artwork','car-logos']) {
 copyFileSync(join(root,'integrations','monetag-cloudflare','sw.js'),join(out,'sw.js'));
 for (const file of ['index.html','404.html','site-config.json','website-ads.js','website-privacy.html']) {
   if (!existsSync(join(out,file))) throw new Error('Missing public asset: '+file);
+}
+const cfg = JSON.parse(readFileSync(join(out,'site-config.json'),'utf8'));
+if (cfg.websiteAdvertising?.cloudflare?.enabled === true) {
+  const path = join(out,'index.html');
+  const html = readFileSync(path,'utf8');
+  const old = "script-src 'self' 'unsafe-inline';";
+  if (!html.includes(old)) throw new Error('Unexpected homepage CSP');
+  writeFileSync(path,html.replace(old,"script-src 'self' 'unsafe-inline' https://nap5k.com;"));
 }
 writeFileSync(join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
 console.log('Cloudflare public asset build complete. Existing canonical URLs retained during parallel-host testing.');

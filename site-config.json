@@ -56,12 +56,12 @@
     "scriptUrl": "https://nap5k.com/tag.min.js",
     "consentRequired": true,
     "scope": "homepage",
-    "note": "Staged only; confirm project URL eligibility, provider privacy and CSP requirements before enabling.",
+    "note": "Cloudflare-only opt-in pilot; GitHub remains ad-free. Delivery may be blocked by strict CSP. Disable cloudflare.enabled to roll back.",
     "cloudflare": {
       "hostname": "charlestech-website.cmdumlao.workers.dev",
       "verificationZoneId": "12403952",
       "verified": true,
-      "enabled": false,
+      "enabled": true,
       "adZoneId": "12403986",
       "scriptUrl": "https://nap5k.com/tag.min.js"
     }
