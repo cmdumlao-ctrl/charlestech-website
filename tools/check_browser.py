@@ -83,6 +83,7 @@ try:
             require(page.locator("#detail .ct-download-unavailable").count()==2,f"Unpublished installers @ {width}")
             require(page.locator("#detail .ct-related-card").count()==3,f"Related app cards @ {width}")
             require(page.locator("#detail .ct-detail-feature-grid .ct-detail-tile").count()==3,f"Development feature cards @ {width}")
+            require(page.locator("#detail h2").filter(has_text="Application demonstrations").count()==1,f"Demonstration section @ {width}")
             require(page.locator("#detail .ct-detail-nav button").count()==5,f"Detail section navigation @ {width}")
             page.locator("#detail .ct-detail-nav button").filter(has_text="Downloads").click()
             require(page.locator("#ct-downloads").evaluate("e=>document.activeElement===e"),f"Download navigation focus @ {width}")
