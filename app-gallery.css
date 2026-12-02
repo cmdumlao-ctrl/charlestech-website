@@ -1,1 +1,18 @@
 .ct-app-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.ct-app-gallery-grid figure{margin:0;min-width:0}.ct-app-gallery-grid button{width:100%;padding:8px;background:#081b31}.ct-app-gallery-grid img{display:block;width:100%;height:180px;object-fit:contain}.ct-app-gallery-grid a{display:block;font-size:12px;padding:5px}.ct-app-gallery-dialog{background:#081b31;color:#eff6ff;border:1px solid #3984b1;border-radius:12px;padding:14px;width:min(96vw,1100px);max-height:95dvh;overflow:auto}.ct-app-gallery-dialog::backdrop{background:#000b}.ct-app-gallery-dialog img{display:block;width:100%;height:auto;max-height:80dvh;object-fit:contain}.ct-app-gallery-dialog button{margin-bottom:8px;min-height:44px}
+/* V21 — common product presentation for all permanent application pages. */
+.ct-product-page main{max-width:1120px}
+.ct-product-page .ct-product-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.ct-product-page .ct-product-copy{min-width:0}
+.ct-product-page .ct-product-copy h1{font-size:clamp(28px,4.5vw,48px);line-height:1.2;margin:12px 0;overflow-wrap:anywhere}
+.ct-product-page .ct-product-art{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:12px}
+.ct-product-page .ct-product-actions,.ct-product-page .ct-product-platforms,.ct-product-page .ct-product-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ct-product-page .ct-product-actions .btn,.ct-product-page .ct-product-support .btn{margin:0;min-height:44px;line-height:1.5;white-space:normal}
+.ct-product-page .ct-product-platforms{margin-top:16px}
+.ct-product-page .ct-product-platforms span{padding:5px 12px;border:1px solid #3984b1;border-radius:8px;font-size:13px}
+.ct-product-page .ct-product-nav a{flex:1 1 110px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px;border:1px solid #285d87;border-radius:8px;text-decoration:none;text-align:center}
+.ct-product-page .ct-product-features,.ct-product-page .ct-product-requirements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;padding:0}
+.ct-product-page .ct-product-features li,.ct-product-page .ct-product-requirement{list-style:none;padding:16px;border:1px solid #285d87;border-radius:12px;background:#081b31;min-width:0;overflow-wrap:anywhere;margin:0}
+.ct-product-page .ct-product-requirement h3{margin:0 0 8px}
+.ct-product-page .ct-product-support .btn{margin:4px}
+.ct-product-page .panel p{line-height:1.65}
+@media(max-width:700px){.ct-product-page .ct-product-hero{grid-template-columns:minmax(0,1fr);gap:14px}.ct-product-page .ct-product-art{grid-row:1;max-height:180px}.ct-product-page .ct-product-actions>*{flex:1 1 140px;text-align:center}}
