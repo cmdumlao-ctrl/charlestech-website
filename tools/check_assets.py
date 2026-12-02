@@ -8,7 +8,7 @@ for f in sorted(ROOT.rglob("*")):
     if f.suffix.lower() not in (".html",".css",".js",".svg",".webp",".png",".json"): continue
     if f.relative_to(ROOT).as_posix().startswith("artwork/artwork/"): continue
     rows.append({"path":f.relative_to(ROOT).as_posix(),"bytes":f.stat().st_size})
-budgets={"index.html":100000,"smart-key-fob.html":100000,"alcantara-gallery.js":15000,"shorts-gallery.js":15000,"privacy-center.js":12000,"social-share.js":12000}
+budgets={"index.html":100000,"smart-key-fob.html":100000,"alcantara-gallery.js":15000,"shorts-gallery.js":15000,"privacy-center.js":12000,"social-share.js":12000,"app-detail.css":12000,"app-downloads.js":15000,"app-gallery.js":12000,"release-analytics.js":12000,"screenshot-manager.js":12000,"application-publishing.js":12000,"provider-review.js":10000}
 for r in rows:
     if r["path"].startswith("artwork/alcantara/") and r["path"].endswith(".svg"): budgets[r["path"]]=100000
     if r["path"].startswith("artwork/social/"): budgets[r["path"]]=350000

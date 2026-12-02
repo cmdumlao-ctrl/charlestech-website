@@ -21,6 +21,7 @@ pages=['index.html','about.html','contact.html','website-privacy.html','terms.ht
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]
 if len(set(urls))!=len(urls): errors.append('Duplicate sitemap URLs')
+if BASE+'developer.html' in urls: errors.append('Noindex developer toolkit must not appear in sitemap')
 for path in pages:
     m=Metadata()
     m.feed((ROOT/path).read_text(encoding='utf-8'))
