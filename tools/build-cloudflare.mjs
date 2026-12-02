@@ -19,6 +19,33 @@ copyFileSync(join(root,'integrations','monetag-cloudflare','sw.js'),join(out,'sw
 for (const file of ['index.html','404.html','site-config.json','website-ads.js','website-privacy.html']) {
   if (!existsSync(join(out,file))) throw new Error('Missing public asset: '+file);
 }
+// Cloudflare is the primary public share destination. GitHub source stays intact.
+const previousBase = 'https://cmdumlao-ctrl.github.io/charlestech-website/';
+const publicBase = 'https://charlestech-website.cmdumlao.workers.dev/';
+function rewritePublicUrls(directory) {
+  for (const entry of readdirSync(directory,{withFileTypes:true})) {
+    const path = join(directory,entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'apps') rewritePublicUrls(path);
+      continue;
+    }
+    if (!/\.(html|xml|txt|js)$/.test(entry.name) || entry.name === 'sw.js') continue;
+    let content = readFileSync(path,'utf8');
+    content = content.split(previousBase).join(publicBase);
+    // The Worker serves extensionless canonical routes with auto-trailing-slash handling.
+    // Keep existing .html links for backwards compatibility; canonical metadata and sitemap
+    // use the extensionless destination.
+    const clean = url => url.startsWith(publicBase) ? url.replace(/\/index\.html$/, '/').replace(/\.html$/, '') : url;
+    if (entry.name.endsWith('.html')) {
+      content = content.replace(/(<link\b[^>]*rel="canonical"[^>]*href=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z)
+        .replace(/(<meta\b[^>]*(?:property|name)="og:url"[^>]*content=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z)
+        .replace(/(data-(?:share|home)-url=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z);
+    }
+    if (entry.name === 'sitemap.xml') content = content.replace(/<loc>([^<]+)<\/loc>/g,(_,u)=>'<loc>'+clean(u)+'</loc>');
+    writeFileSync(path,content);
+  }
+}
+rewritePublicUrls(out);
 const cfg = JSON.parse(readFileSync(join(out,'site-config.json'),'utf8'));
 if (cfg.websiteAdvertising?.cloudflare?.enabled === true) {
   const path = join(out,'index.html');
@@ -31,4 +58,4 @@ if (cfg.websiteAdvertising?.cloudflare?.enabled === true) {
     .replace(connect,"connect-src 'self' https://api.github.com https://formspree.io https://my.rtmark.net https://jhnwr.com;"));
 }
 writeFileSync(join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
-console.log('Cloudflare public asset build complete. Existing canonical URLs retained during parallel-host testing.');
+console.log('Cloudflare public asset build complete. Cloudflare-specific canonical metadata, sharing links and sitemap generated.');

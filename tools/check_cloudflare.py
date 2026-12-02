@@ -1,0 +1,46 @@
+"""Check actual Cloudflare deployment assets without requesting real ads."""
+from pathlib import Path
+from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
+import json
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'cloudflare-dist'
+BASE='https://charlestech-website.cmdumlao.workers.dev/'
+OLD='https://cmdumlao-ctrl.github.io/charlestech-website/'
+ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+urls=[e.text for e in ET.parse(OUT/'sitemap.xml').findall('s:url/s:loc',ns)]
+assert len(urls)==len(set(urls)) and len(urls)>=24
+assert all(u.startswith(BASE) and not u.endswith('.html') for u in urls)
+class Meta(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonical=[]
+        self.og={}
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a.get('href'))
+        if tag=='meta' and a.get('property','').startswith('og:'): self.og[a['property']]=a.get('content')
+for url in urls:
+    rel=url[len(BASE):]
+    path=OUT/(rel+'.html' if rel else 'index.html')
+    assert path.is_file(),url
+    m=Meta()
+    m.feed(path.read_text(encoding='utf-8'))
+    assert m.canonical==[url],(path,m.canonical,url)
+    if m.og.get('og:url'): assert m.og['og:url']==url,(path,m.og)
+    if m.og.get('og:image'):
+        image=m.og['og:image']
+        assert image.startswith(BASE) and (OUT/image[len(BASE):]).is_file(),image
+assert BASE+'sitemap.xml' in (OUT/'robots.txt').read_text()
+assert '12403952' in (OUT/'sw.js').read_text()
+for private in ['.git','.github','tools','docs','integrations','wrangler.jsonc','README.md']:
+    assert not (OUT/private).exists(),private
+cfg=json.loads((OUT/'site-config.json').read_text())
+assert cfg['websiteAdvertising']['enabled'] is False
+assert cfg['websiteAdvertising']['cloudflare']['adZoneId']=='12403986'
+html=(OUT/'index.html').read_text()
+assert 'https://nap5k.com' in html and 'https://my.rtmark.net https://jhnwr.com' in html
+assert 'aichouphaugn.com' not in html
+assert 'https://nap5k.com' not in (ROOT/'index.html').read_text()
+assert OLD in (ROOT/'sitemap.xml').read_text()
+print(f'Cloudflare artifact checks passed: {len(urls)} URLs, public assets, host isolation and advertising policy.')

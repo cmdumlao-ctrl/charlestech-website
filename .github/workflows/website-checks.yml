@@ -20,6 +20,8 @@ jobs:
       - run: python tools/check_assets.py
       - run: python tools/check_security.py
       - run: python tools/check_seo.py
+      - run: node tools/build-cloudflare.mjs
+      - run: python tools/check_cloudflare.py
   browser-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
