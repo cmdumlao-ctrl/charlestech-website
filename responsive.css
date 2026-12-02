@@ -288,3 +288,17 @@ footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
  .ct-home-shortcuts strong{font-size:14px}
 }
 @media(max-width:350px){.ct-home-shortcuts{grid-template-columns:1fr}.ct-home-header #mainNav.open{grid-template-columns:1fr}}
+
+/* V12: discovery shortcuts and session-only recent applications. */
+#apps .ct-discovery-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#apps .ct-discovery-chips button{min-height:44px;padding:9px 14px;font-size:14px;line-height:1.45}
+#apps .ct-discovery-chips button[aria-pressed=true]{background:#075985;color:#fff;border-color:#38bdf8}
+#apps .ct-recent{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:12px 0}
+#apps .ct-recent[hidden]{display:none}
+#apps .ct-recent-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+#apps .ct-recent-heading h3{margin:0;line-height:1.4}
+#apps .ct-recent-heading button{min-height:44px;font-size:13px}
+#apps #ct-recent-list{display:flex;flex-wrap:wrap;gap:8px}
+#apps #ct-recent-list a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}
+#apps #ct-recent-list a:hover{border-color:var(--accent)}
+@media(max-width:560px){#apps .ct-discovery-chips{gap:6px}#apps .ct-discovery-chips button{flex:1 1 100px}#apps #ct-recent-list a{flex:1 1 140px}}
