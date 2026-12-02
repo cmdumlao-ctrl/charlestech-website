@@ -334,3 +334,13 @@ footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
 .ct-support-page .contact-title p,.ct-support-page .contact-panel p{line-height:1.65}
 @media(max-width:800px){.ct-support-page .ct-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.ct-support-page .ct-support-grid{grid-template-columns:minmax(0,1fr)}.ct-support-page .ct-support-topic{min-height:64px;padding:12px}}
+
+/* V17 — optional advertising controls, compact non-blocking layout. */
+.ct-ad-consent{gap:10px 14px;line-height:1.6}
+.ct-ad-consent p{line-height:1.6}
+.ct-ad-consent .actions{display:flex;flex-wrap:wrap;gap:8px}
+.ct-ad-consent .actions button,#ct-ads-settings{min-height:44px;line-height:1.45}
+.ct-ad-consent .actions button{font-size:14px;font-weight:600;flex:1 1 145px}
+.ct-ad-consent .ct-ad-status{flex-basis:100%;font-size:13px}
+.ct-ad-consent[hidden]{display:none!important}
+@media(max-width:560px){.ct-ad-consent{padding:12px}.ct-ad-consent .actions{width:100%}.ct-ad-consent .actions button{flex:1 1 100%}#ct-ads-settings{max-width:100%;white-space:normal}}

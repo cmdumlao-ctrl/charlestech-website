@@ -11,7 +11,11 @@
   const expectedZone = cloudflare ? '12403986' : '12399029';
   let config;
   try {
-    const response = await fetch('site-config.json', {cache:'no-store'});
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    let response;
+    try { response = await fetch('site-config.json', {cache:'no-store',signal:controller.signal}); }
+    finally { clearTimeout(timeout); }
     if (!response.ok) return;
     config = (await response.json()).websiteAdvertising;
     if (cloudflare) {
@@ -26,6 +30,7 @@
       config.consentRequired !== true) return;
   if (new URL(location.href).searchParams.get('ct-ads') === 'off') return;
   let loaded = false;
+  let providerState = 'idle';
   let choice = null;
   try { choice = localStorage.getItem(key); } catch (_) {}
   const section = document.createElement('section');
@@ -46,6 +51,7 @@
   decline.id = 'ct-ads-decline';
   decline.textContent = 'Decline optional ads';
   const status = document.createElement('p');
+  status.className = 'ct-ad-status';
   status.setAttribute('role','status');
   const load = () => {
     if (loaded) return;
@@ -55,19 +61,23 @@
     s.src = 'https://nap5k.com/tag.min.js';
     s.async = true;
     s.setAttribute('data-cfasync','false');
-    s.onerror = () => { status.textContent = 'Advertising unavailable. Website access is unaffected.'; };
+    providerState = 'loading';
+    const timeout = setTimeout(() => { if (providerState === 'loading') { providerState = 'unconfirmed'; status.textContent = 'Advertising response is slow. Website access is unaffected.'; } }, 8000);
+    s.onload = () => { clearTimeout(timeout); providerState = 'script-loaded'; status.textContent = 'Optional advertising script loaded. Ad availability may vary.'; };
+    s.onerror = () => { clearTimeout(timeout); providerState = 'error'; status.textContent = 'Advertising unavailable. Website access is unaffected.'; };
     document.head.appendChild(s);
   };
   const save = value => { try { localStorage.setItem(key,value); return true; } catch (_) { return false; } };
-  accept.onclick = () => { save('allow'); status.textContent = 'Optional ads allowed.'; load(); section.hidden = true; };
+  accept.onclick = () => { choice = 'allow'; save('allow'); if (!loaded) { status.textContent = 'Optional ads allowed.'; load(); } hidePanel(); };
   decline.onclick = () => {
+    choice = 'deny';
     const saved = save('deny');
     if (loaded) {
       if (!saved) { const url = new URL(location.href); url.searchParams.set('ct-ads','off'); location.replace(url.href); return; }
       location.reload(); return;
     }
     status.textContent = 'Optional ads declined.';
-    section.hidden = true;
+    hidePanel();
   };
   const buttons = document.createElement('div');
   buttons.className = 'actions';
@@ -79,13 +89,16 @@
   settings.id = 'ct-ads-settings';
   settings.setAttribute('aria-controls',section.id);
   settings.textContent = 'Advertising preferences';
-  settings.onclick = () => { section.hidden = false; section.scrollIntoView({block:'nearest'}); accept.focus(); };
+  settings.setAttribute('aria-expanded','false');
+  function hidePanel() { section.hidden = true; settings.setAttribute('aria-expanded','false'); if (section.contains(document.activeElement)) settings.focus({preventScroll:true}); }
+  settings.onclick = () => { if (!section.hidden) { hidePanel(); return; } section.hidden = false; settings.setAttribute('aria-expanded','true'); section.scrollIntoView({block:'nearest'}); accept.focus({preventScroll:true}); };
   footer.prepend(settings);
   footer.prepend(section);
   // Ask once, near the top of the main content, without blocking navigation.
   if (choice !== 'allow' && choice !== 'deny') {
     (document.querySelector('main') || document.body).prepend(section);
+    settings.setAttribute('aria-expanded','true');
   }
-  if (choice === 'allow') { status.textContent = 'Optional ads allowed.'; load(); section.hidden = true; }
-  else if (choice === 'deny') { status.textContent = 'Optional ads declined.'; section.hidden = true; }
+  if (choice === 'allow') { status.textContent = 'Optional ads allowed.'; load(); hidePanel(); }
+  else if (choice === 'deny') { status.textContent = 'Optional ads declined.'; hidePanel(); }
 })();
