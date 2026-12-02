@@ -97,3 +97,6 @@ The beta-testing page prepares a voluntary tester inquiry locally for manual ema
 
 ## Website and application analytics (V24)
 The public, noindex Developer Toolkit displays GitHub release asset counts, separates APK, Windows installer and ZIP download totals, and exports a local CSV snapshot after a complete API response. Counts are not unique users or successful installations. Traffic, search visibility, actual performance and advertising earnings require separately authenticated provider reports; no tracking script, credentials or private statistics are added.
+
+## News and Technical Learning Center (V27)
+learning.html contains original introductory technical guides and reads official announcements from site-config.json. Guides are educational, not service guarantees or verified application features. Announcements use their supplied dates and do not imply installer publication. Add or edit announcements using the existing Developer Toolkit and review before committing.
