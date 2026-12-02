@@ -36,11 +36,16 @@
   },
   "featured": [
     "solar-learning-studio",
-    "smart-pos",
-    "pdf-office-studio",
-    "dj-ultimate-beat"
+    "puzzle-collection",
+    "arcade-collection",
+    "ct-arcade"
   ],
   "news": [
+    {
+      "title": "Four priority applications",
+      "date": "2026-12-02",
+      "text": "Solar Learning Studio, CharlesTech Puzzle Collection, CharlesTech Arcade Collection and CharlesTech CT Arcade are featured in our upcoming release programme. Public installers have not yet been published."
+    },
     {
       "title": "CharlesTech App Center is under development",
       "date": "2026-12-01",

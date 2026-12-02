@@ -67,7 +67,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
         assert not requests, "Provider requested before consent"
         if not enabled or invalid or bad_config:
             assert panel.count() == 0, "Unexpected controls for disabled/invalid configuration"
-            assert page.locator("#grid .app").count() == 12
+            assert page.locator("#grid .app").count() == 14
             return
         panel.wait_for(state="visible")
         allow = page.locator("#ct-ads-allow")
@@ -93,7 +93,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
             page.locator("#ct-ads-settings").click()
         allow.click()
         assert len(requests) == 1, "Repeated request in same page"
-        assert page.locator("#grid .app").count() == 12, "Catalogue interrupted"
+        assert page.locator("#grid .app").count() == 14, "Catalogue interrupted"
         page.reload(wait_until="networkidle")
         page.locator("#ct-ads-settings").click()
         panel.wait_for(state="visible")
