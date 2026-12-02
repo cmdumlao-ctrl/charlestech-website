@@ -28,6 +28,13 @@ def layout(page, label):
     }""")
     require(result["scroll"] <= result["width"] + 2, f"{label}: document overflow {result}")
     require(not result["offenders"], f"{label}: elements outside viewport {result}")
+    clipped = page.evaluate("""() => [...document.querySelectorAll('main h1,main h2,main h3,main p,main button,main a.btn,main label')].filter(e=>{
+      if(!e.getClientRects().length||e.clientWidth===0||e.clientHeight===0)return false;
+      const c=getComputedStyle(e);
+      return (['hidden','clip'].includes(c.overflowX)&&e.scrollWidth>e.clientWidth+3)||
+             (['hidden','clip'].includes(c.overflowY)&&e.scrollHeight>e.clientHeight+3);
+    }).slice(0,10).map(e=>e.tagName+': '+e.textContent.trim().slice(0,80))""")
+    require(not clipped, f"{label}: clipped text {clipped}")
 
 try:
     with sync_playwright() as p:
@@ -64,6 +71,12 @@ try:
             page.locator("#search").fill("Solar")
             require(page.locator("#grid .app").count()==1,f"Search @ {width}")
             page.locator("#resetFilters").click()
+            page.locator("#search").fill("battery inverter")
+            require(page.locator("#grid .app").count()==1,f"Feature keyword search @ {width}")
+            page.locator("#resetFilters").click()
+            page.locator('#ct-category-shortcuts button[data-category="Games"]').click()
+            require(page.locator("#grid .app").count()==3,f"Category shortcuts @ {width}")
+            page.locator("#resetFilters").click()
             page.locator("#grid .favorite").first.click()
             page.locator("#favoritesOnly").click()
             require(page.locator("#grid .app").count()==1,f"Favorites @ {width}")
@@ -93,6 +106,18 @@ try:
             require(page.locator("#ct-downloads").evaluate("e=>document.activeElement===e"),f"Download navigation focus @ {width}")
             require("Upcoming release" in page.locator("#detail .ct-detail-readiness").inner_text(),f"Release readiness @ {width}")
             layout(page,f"App detail @ {width}")
+            require(not page.locator(".ct-home-shortcuts").is_visible(),f"Homepage shortcuts hidden in detail @ {width}")
+            page.evaluate("location.hash='apps'")
+            page.locator("#ct-recent").wait_for(state="visible")
+            require(page.locator("#ct-recent-list a").count()>=1,f"Recently viewed @ {width}")
+            page.locator("#ct-clear-recent").click()
+            require(not page.locator("#ct-recent").is_visible(),f"Clear recent history @ {width}")
+            page.goto(base+"contact.html?topic=Beta%20testing",wait_until="networkidle")
+            require(page.locator("#category").input_value()=="Beta testing",f"Beta inquiry preselection @ {width}")
+            require(page.locator("#supportDetails").is_visible(),f"Support fields @ {width}")
+            page.locator('.ct-support-topic[data-topic="General enquiry"]').click()
+            require(not page.locator("#supportDetails").is_visible(),f"General enquiry fields hidden @ {width}")
+            layout(page,f"Customer support @ {width}")
             page.goto(base+"smart-key-fob.html#videos",wait_until="networkidle")
             expected=min(6,len(json.loads((ROOT/"key-fob-videos.json").read_text())))
             require(page.locator("#videoGrid .video-card").count()==expected,f"Shorts catalogue @ {width}")

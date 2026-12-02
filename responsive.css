@@ -344,3 +344,35 @@ footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
 .ct-ad-consent .ct-ad-status{flex-basis:100%;font-size:13px}
 .ct-ad-consent[hidden]{display:none!important}
 @media(max-width:560px){.ct-ad-consent{padding:12px}.ct-ad-consent .actions{width:100%}.ct-ad-consent .actions button{flex:1 1 100%}#ct-ads-settings{max-width:100%;white-space:normal}}
+
+/* V18 — prevent text truncation and honor hidden states across layout modes. */
+.ct-home-shortcuts[hidden],#apps[hidden],#featured[hidden],#detail[hidden],#priority-apps[hidden],main .hero[hidden]{display:none!important}
+.ct-home-header .brand{min-width:0;max-width:100%;flex-wrap:wrap}
+.ct-home-header .brand span{overflow-wrap:anywhere}
+.ct-home-header #mainNav{min-width:0;flex-wrap:wrap}
+.ct-home-header #mainNav a{min-width:0;max-width:100%}
+#apps .app-title-row .favorite{width:44px;height:44px}
+#apps .app-title-row{grid-template-columns:38px minmax(0,1fr) 44px}
+#apps .app.app-v4 .app-title-block h3{overflow-wrap:anywhere;hyphens:auto}
+#apps .app.app-v4 .app-summary{overflow-wrap:anywhere}
+#apps .app-buttons .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#apps .ct-discovery-chips button{max-width:100%;white-space:normal}
+main :where(fieldset, .field, .fields, .contact-panel, .ct-support-topic, .showcase-info){min-width:0}
+main :where(input,select,textarea){max-width:100%;box-sizing:border-box}
+main :where(.ct-support-topic,.ct-inquiry-steps li,.ct-home-shortcuts a,.ct-description-grid article){overflow-wrap:anywhere}
+#videos .video-card h3{overflow-wrap:anywhere}
+@media(max-width:560px){
+ .ct-home-header .brand{gap:4px 8px}
+ .ct-home-header .brand small{display:none}
+ #apps .app.app-v4 .app-title-row{grid-template-columns:34px minmax(0,1fr) 44px}
+ #apps .app-icon-v4{width:34px;height:34px}
+ #apps .cataloguebar :is(button,select){max-width:100%;min-width:0}
+}
+@media(max-width:350px){
+ .ct-home-header .brand svg{width:44px;max-width:100%}
+ .ct-home-header .brand span{font-size:18px}
+ #apps .app.app-v4 .app-visual{width:100%;max-width:100%}
+}
+@media(forced-colors:active){
+ #apps .ct-discovery-chips button[aria-pressed=true],.ct-support-page .ct-support-topic[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+}
