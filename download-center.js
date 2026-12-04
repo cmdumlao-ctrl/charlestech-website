@@ -35,5 +35,5 @@ for(const app of apps){const o=node('option',app.name);o.value=app.id;$('dc-vers
 versionPlatforms();$('dc-version-app').onchange=()=>{versionPlatforms();versionHistory()};$('dc-version-platform').onchange=versionHistory;$('dc-compare').onclick=checkVersion;$('dc-installed').oninput=()=>{$('dc-version-result').textContent='';$('dc-version-link').replaceChildren()};$('dc-available').onclick=()=>{$('dc-state').value='published';$('dc-platform').value='';$('dc-search').value='';renderCatalogue()};
 
 for(const id of ['dc-search','dc-platform','dc-state'])$(id).addEventListener('input',renderCatalogue);
-$('dc-reset').onclick=()=>{for(const id of ['dc-search','dc-platform','dc-state'])$(id).value='';renderCatalogue();$('dc-search').focus()};$('dc-refresh').onclick=load;load();
+$('dc-reset').onclick=()=>{for(const id of ['dc-search','dc-platform','dc-state'])$(id).value='';renderCatalogue();$('dc-search').focus()};$('dc-refresh').onclick=load;const params=new URLSearchParams(location.search);const requestedPlatform=params.get('platform'),requestedAvailability=params.get('availability');if(['Android','Windows'].includes(requestedPlatform))$('dc-platform').value=requestedPlatform;if(['published','upcoming'].includes(requestedAvailability))$('dc-state').value=requestedAvailability;load();
 })();
