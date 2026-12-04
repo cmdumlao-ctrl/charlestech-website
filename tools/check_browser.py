@@ -112,6 +112,69 @@ try:
             require(page.locator("#ct-recent-list a").count()>=1,f"Recently viewed @ {width}")
             page.locator("#ct-clear-recent").click()
             require(not page.locator("#ct-recent").is_visible(),f"Clear recent history @ {width}")
+            # Download regression: use synthetic releases, never fetch actual installers.
+            fixture_repo = "https://github.com/cmdumlao-ctrl/charlestech-website"
+            def fixture_release(tag, filename, count=2, draft=False, prerelease=False):
+                return {"tag_name":tag,"draft":draft,"prerelease":prerelease,"published_at":"2026-12-03T12:00:00Z","body":"Synthetic test release","assets":[{"name":filename,"state":"uploaded","size":1048576,"digest":"sha256:"+"a"*64,"download_count":count,"browser_download_url":fixture_repo+"/releases/download/"+tag+"/"+filename}]}
+            fixture = [
+                fixture_release("solar-learning-studio-v1.0.0","CharlesTech_Solar_Android_v1.0.0.apk"),
+                fixture_release("solar-learning-studio-v12.13.0","CharlesTech_Solar_v12.13.0_Setup.exe"),
+                fixture_release("puzzle-collection-v1.0.0","CharlesTech_Puzzle_Collection_v1.0.0.apk"),
+                fixture_release("arcade-collection-v1.0.0","CharlesTech_Arcade_Collection_v1.0.0.apk"),
+                fixture_release("ct-arcade-v1.0.0","CharlesTech_CT_Arcade_v1.0.0.apk"),
+                fixture_release("solar-learning-studio-v99.0.0","draft.apk",draft=True),
+                fixture_release("solar-learning-studio-v98.0.0","preview.apk",prerelease=True),
+            ]
+            route_pattern = "https://api.github.com/**"
+            handler = lambda route: route.fulfill(status=200,content_type="application/json",body=json.dumps(fixture))
+            ctx.route(route_pattern,handler)
+            try:
+                page.goto(base+"downloads.html",wait_until="networkidle")
+                require(page.locator("#dc-published").inner_text()=="4",f"Published application count @ {width}")
+                require(page.locator("#dc-files").inner_text()=="5",f"Draft and preview excluded @ {width}")
+                require(page.locator("#dc-download-count").inner_text()=="10",f"Download totals @ {width}")
+                require(page.locator("#dc-popular article").count()==5,f"Popularity rows @ {width}")
+                page.locator("#dc-version-app").select_option("solar-learning-studio")
+                page.locator("#dc-version-platform").select_option("Android")
+                page.locator("#dc-installed").fill("1.0.0")
+                page.locator("#dc-compare").click()
+                require("matches" in page.locator("#dc-version-result").inner_text(),f"Solar Android version isolation @ {width}")
+                page.locator("#dc-version-platform").select_option("Windows")
+                page.locator("#dc-installed").fill("12.12.0")
+                page.locator("#dc-compare").click()
+                require("12.13.0" in page.locator("#dc-version-result").inner_text(),f"Solar Windows update @ {width}")
+                require(page.locator("#dc-version-link a.dc-download").count()==1,f"Official update asset @ {width}")
+                page.locator("#dc-search").fill("Puzzle")
+                require(page.locator("#dc-grid article").count()==1,f"Catalogue search @ {width}")
+                require("12.13.0" in page.locator("#dc-version-result").inner_text(),f"Version result survives search @ {width}")
+                page.locator("#dc-available").click()
+                require(page.locator("#dc-grid article").count()==4,f"Published-only catalogue @ {width}")
+                layout(page,f"Download Center with releases @ {width}")
+                page.goto(base+"release-health.html",wait_until="networkidle")
+                require(page.locator("#rh-ok").inner_text()=="5",f"Healthy release metadata @ {width}")
+                require(page.locator("#rh-downloads").inner_text()=="10",f"Health download totals @ {width}")
+                layout(page,f"Release Health @ {width}")
+                page.goto(base+"share-downloads.html",wait_until="networkidle")
+                require(page.locator("img.ct-qr").count()==5,f"QR inventory @ {width}")
+                for im in page.locator("img.ct-qr").all():
+                    require(im.evaluate("e=>e.complete && e.naturalWidth>0"),f"QR image loaded @ {width}")
+                for language in ("fil","fr","es"):
+                    page.goto(base+"downloads-"+language+".html",wait_until="networkidle")
+                    require(page.locator("html").get_attribute("lang")==language,f"Language metadata {language}")
+                    require(page.locator(".dc-card a.dc-download").count()==5,f"Localized release links {language}")
+                page.goto(base+"contact.html?topic=Bug%20report&app=Solar%20Learning%20Studio",wait_until="networkidle")
+                require(page.locator("#app").input_value()=="Solar Learning Studio",f"Support app prefill @ {width}")
+            finally:
+                ctx.unroute(route_pattern,handler)
+            # API failures should not be represented as zero verified downloads.
+            fail_handler = lambda route: route.fulfill(status=503,content_type="application/json",body="{}")
+            ctx.route(route_pattern,fail_handler)
+            try:
+                page.goto(base+"release-health.html",wait_until="networkidle")
+                require("unavailable" in page.locator("#rh-status").inner_text().lower(),f"API failure handling @ {width}")
+                require(page.locator("#rh-ok").inner_text()=="—",f"Unknown health remains unknown @ {width}")
+            finally:
+                ctx.unroute(route_pattern,fail_handler)
             page.goto(base+"contact.html?topic=Beta%20testing",wait_until="networkidle")
             require(page.locator("#category").input_value()=="Beta testing",f"Beta inquiry preselection @ {width}")
             require(page.locator("#supportDetails").is_visible(),f"Support fields @ {width}")
