@@ -45,6 +45,7 @@ function rewritePublicUrls(directory) {
       }
       content = content.replace(/(<link\b[^>]*rel="canonical"[^>]*href=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z)
         .replace(/(<meta\b[^>]*(?:property|name)="og:url"[^>]*content=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z)
+        .replace(/(<link\b[^>]*rel="alternate"[^>]*href=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z)
         .replace(/(data-(?:share|home)-url=")([^"]+)(")/g,(_,a,u,z)=>a+clean(u)+z);
     }
     if (entry.name.endsWith('.html')) {
