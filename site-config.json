@@ -42,14 +42,14 @@
   ],
   "news": [
     {
-      "title": "Four priority applications",
-      "date": "2026-12-02",
-      "text": "Solar Learning Studio, CharlesTech Puzzle Collection, CharlesTech Arcade Collection and CharlesTech CT Arcade are featured in our upcoming release programme. Public installers have not yet been published."
+      "title": "CharlesTech applications are now available",
+      "date": "2026-12-03",
+      "text": "Five official packages are published: Solar Learning Studio for Android and Windows, Puzzle Collection, Arcade Collection and CT Arcade. Visit the Download Center for installation files and verified checksums."
     },
     {
-      "title": "CharlesTech App Center is under development",
-      "date": "2026-12-01",
-      "text": "Our independent application catalogue is being prepared for public downloads. No application releases are available yet."
+      "title": "Independent distribution and updates",
+      "date": "2026-12-03",
+      "text": "Use the official release channel and Version & Update Center to check new versions. Earlier Android editions with different signing certificates may need a fresh installation; back up local data first. The Windows installer is unsigned."
     }
   ],
   "requirements": {},
