@@ -7,6 +7,10 @@ import json
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+CATALOGUE = json.loads((ROOT / 'application-catalogue.json').read_text())['applications']
+APP_COUNT = len(CATALOGUE)
+WINDOWS_COUNT = sum('Windows' in a['platforms'] for a in CATALOGUE)
+ANDROID_COUNT = sum('Android' in a['platforms'] for a in CATALOGUE)
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}/"
@@ -61,7 +65,7 @@ try:
             require(page.locator(".ct-skip-main").evaluate("e=>document.activeElement===e"),f"Keyboard skip link @ {width}")
             page.keyboard.press("Enter")
             require(page.locator("#main-content").evaluate("e=>document.activeElement===e"),f"Skip to main content @ {width}")
-            require(page.locator("#grid .app").count()==15, f"Catalogue @ {width}: expected 15 apps")
+            require(page.locator("#grid .app").count()==APP_COUNT, f"Catalogue @ {width}: expected {APP_COUNT} apps")
             if width<=560:
                 require(page.locator("#grid .app-view").first.bounding_box()["height"]>=44,f"Touch target @ {width}")
             require(page.locator("#priority-apps .ct-priority-card").count()==5,f"Priority showcase @ {width}")
@@ -218,12 +222,12 @@ try:
             page.locator("#faq-clear").click()
             require(page.locator("#faq-items details:visible").count()==10,f"FAQ reset @ {width}")
             page.goto(base+"discover-apps.html",wait_until="networkidle")
-            require(page.locator("#discover-grid article:visible").count()==15,f"Discovery catalogue @ {width}")
+            require(page.locator("#discover-grid article:visible").count()==APP_COUNT,f"Discovery catalogue @ {width}")
             page.locator("#discover-search").fill("battery inverter")
             require(page.locator("#discover-grid article:visible").count()==1,f"Discovery feature search @ {width}")
             page.locator("#discover-clear").click()
             page.locator("#discover-platform").select_option("Windows")
-            require(page.locator("#discover-grid article:visible").count()==12,f"Discovery Windows filter @ {width}")
+            require(page.locator("#discover-grid article:visible").count()==WINDOWS_COUNT,f"Discovery Windows filter @ {width}")
             layout(page,f"Discovery centre @ {width}")
             page.goto(base+"media-center.html",wait_until="networkidle")
             require(page.locator(".ct-media-art").count()==5,f"Media graphics @ {width}")
@@ -313,10 +317,10 @@ try:
             require(not page.locator(".privacy-dialog").is_visible(),f"Privacy close @ {width}")
             # V29: commercial centre interactions; no real messages or downloads.
             page.goto(base+"downloads.html",wait_until="networkidle")
-            require(page.locator("#dc-grid .dc-card").count()==15,f"Central catalogue @ {width}")
+            require(page.locator("#dc-grid .dc-card").count()==APP_COUNT,f"Central catalogue @ {width}")
             require(page.locator("#dc-grid a.dc-download").count()==0,f"No fabricated installer @ {width}")
             page.locator("#dc-platform").select_option("Android")
-            require(page.locator("#dc-grid .dc-card").count()==10,f"Android platform filter @ {width}")
+            require(page.locator("#dc-grid .dc-card").count()==ANDROID_COUNT,f"Android platform filter @ {width}")
             page.locator("#dc-reset").click()
             page.locator("#dc-state").select_option("published")
             require(page.locator("#dc-grid .dc-card").count()==0,f"Published filter @ {width}")

@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "site-config.json").read_text())
+APP_COUNT = len(json.loads((ROOT / "application-catalogue.json").read_text())["applications"])
 SCRIPT = CONFIG["websiteAdvertising"]["scriptUrl"]
 assert SCRIPT == "https://nap5k.com/tag.min.js"
 assert CONFIG["websiteAdvertising"]["enabled"] is False
@@ -67,7 +68,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
         assert not requests, "Provider requested before consent"
         if not enabled or invalid or bad_config:
             assert panel.count() == 0, "Unexpected controls for disabled/invalid configuration"
-            assert page.locator("#grid .app").count() == 14
+            assert page.locator("#grid .app").count() == APP_COUNT
             return
         panel.wait_for(state="visible")
         allow = page.locator("#ct-ads-allow")
@@ -97,7 +98,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
             page.locator("#ct-ads-settings").click()
         allow.click()
         assert len(requests) == 1, "Repeated request in same page"
-        assert page.locator("#grid .app").count() == 14, "Catalogue interrupted"
+        assert page.locator("#grid .app").count() == APP_COUNT, "Catalogue interrupted"
         page.reload(wait_until="networkidle")
         page.locator("#ct-ads-settings").click()
         panel.wait_for(state="visible")
