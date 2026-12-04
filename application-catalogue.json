@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "applications": [
+    {
+      "id": "usb-port-share-tool",
+      "name": "CharlesTech USB Port Share Tool",
+      "category": "Utilities",
+      "platforms": [
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/CharlesTech-USB-Port-Share-Tool"
+    },
+    {
+      "id": "solar-learning-studio",
+      "name": "Solar Learning Studio",
+      "category": "Education",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "smart-pos",
+      "name": "Smart POS",
+      "category": "Business",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "pdf-office-studio",
+      "name": "PDF & Office Studio",
+      "category": "Productivity",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "dj-ultimate-beat",
+      "name": "DJ Ultimate Beat",
+      "category": "Music",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "dj-touch",
+      "name": "DJ Touch",
+      "category": "Music",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "moviedeck",
+      "name": "MovieDeck",
+      "category": "Entertainment",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "ultimate-karaoke",
+      "name": "Ultimate Karaoke",
+      "category": "Music",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "network-monitor-pro",
+      "name": "Network Monitor Pro",
+      "category": "Utilities",
+      "platforms": [
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "puzzle-collection",
+      "name": "CharlesTech Puzzle Collection",
+      "category": "Games",
+      "platforms": [
+        "Android"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "arcade-collection",
+      "name": "CharlesTech Arcade Collection",
+      "category": "Games",
+      "platforms": [
+        "Android"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "ct-arcade",
+      "name": "CharlesTech CT Arcade",
+      "category": "Games",
+      "platforms": [
+        "Android"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "bios-programmer",
+      "name": "BIOS Programmer",
+      "category": "Utilities",
+      "platforms": [
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "arduino-sketch-studio",
+      "name": "Arduino Sketch Studio",
+      "category": "Utilities",
+      "platforms": [
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "esp32-technician-suite",
+      "name": "ESP32 Technician Suite",
+      "category": "Utilities",
+      "platforms": [
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    }
+  ]
+}
