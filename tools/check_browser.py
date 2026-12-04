@@ -125,6 +125,12 @@ try:
                 fixture_release("solar-learning-studio-v99.0.0","draft.apk",draft=True),
                 fixture_release("solar-learning-studio-v98.0.0","preview.apk",prerelease=True),
             ]
+            # Match the recorded launch sizes and digests in health-monitor fixtures.
+            baseline = [["solar-learning-studio-v12.13.0","CharlesTech_Solar_v12.13.0_Setup.exe",383173787,"sha256:6a6d0c5f6b6a27958fb12044c75ded56283cec2a6c8c79fcc027db87569f4cd2"],["solar-learning-studio-v1.0.0","CharlesTech_Solar_Android_v1.0.0.apk",82869579,"sha256:b6270682fc56282bfb23baac1d77148886fdb7ef1184cc8713faab4ac399736b"],["puzzle-collection-v1.0.0","CharlesTech_Puzzle_Collection_v1.0.0.apk",58853811,"sha256:5589b30f600a522c176d81d9439252077e764536468d64ce12533a4a4efadb95"],["ct-arcade-v1.0.0","CharlesTech_CT_Arcade_v1.0.0.apk",64597520,"sha256:75d40e8240f9641b8e10f0891f789ae17f12e53e379d1a828293adcb8426aaed"],["arcade-collection-v1.0.0","CharlesTech_Arcade_Collection_v1.0.0.apk",52441866,"sha256:f54fb81da9206ecc6c11b4a8b73802b4dd3817926fa91922f33e6a4105c22112"]]
+            for release in fixture:
+                for tag, name, size, digest in baseline:
+                    if release["tag_name"] == tag:
+                        release["assets"][0].update(size=size, digest=digest)
             route_pattern = "https://api.github.com/**"
             handler = lambda route: route.fulfill(status=200,content_type="application/json",body=json.dumps(fixture))
             ctx.route(route_pattern,handler)
@@ -154,6 +160,14 @@ try:
                 require(page.locator("#rh-ok").inner_text()=="5",f"Healthy release metadata @ {width}")
                 require(page.locator("#rh-downloads").inner_text()=="10",f"Health download totals @ {width}")
                 layout(page,f"Release Health @ {width}")
+                fixture[0]["assets"][0]["digest"]="sha256:"+"0"*64
+                page.locator("#rh-refresh").click()
+                page.wait_for_function("document.querySelector('#rh-review').textContent === '1'")
+                require(page.locator("#rh-ok").inner_text()=="4",f"Changed checksum detected @ {width}")
+                fixture[0]["assets"][0]["digest"]=next(row[3] for row in baseline if row[0]==fixture[0]["tag_name"])
+                page.goto(base+"release-notifications.html",wait_until="networkidle")
+                require(page.locator('a[href$="/releases.atom"]').count()==1,f"Atom feed link @ {width}")
+
                 page.goto(base+"share-downloads.html",wait_until="networkidle")
                 require(page.locator("img.ct-qr").count()==5,f"QR inventory @ {width}")
                 for im in page.locator("img.ct-qr").all():
