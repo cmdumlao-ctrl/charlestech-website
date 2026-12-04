@@ -17,7 +17,7 @@ class Metadata(HTMLParser):
         if tag=='meta':
             self.meta[a.get('property',a.get('name',''))]=a.get('content','')
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a.get('href'))
-pages=['media-center.html','app-feedback.html','release-notifications.html','app-guide.html','compare-apps.html','app-faq.html','downloads-fil.html','downloads-fr.html','downloads-es.html','share-downloads.html','release-health.html','index.html','downloads.html','learning.html','appointments.html','beta-testing.html','about.html','contact.html','website-privacy.html','terms.html','privacy.html','services.html','smart-key-fob.html','computer-repair.html','laser-engraving.html','videos.html']+[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'apps').glob('*.html'))]
+pages=['discover-apps.html','media-center.html','app-feedback.html','release-notifications.html','app-guide.html','compare-apps.html','app-faq.html','downloads-fil.html','downloads-fr.html','downloads-es.html','share-downloads.html','release-health.html','index.html','downloads.html','learning.html','appointments.html','beta-testing.html','about.html','contact.html','website-privacy.html','terms.html','privacy.html','services.html','smart-key-fob.html','computer-repair.html','laser-engraving.html','videos.html']+[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'apps').glob('*.html'))]
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]
 if len(set(urls))!=len(urls): errors.append('Duplicate sitemap URLs')

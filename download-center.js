@@ -4,6 +4,7 @@ const base='https://github.com/cmdumlao-ctrl/charlestech-website',api='https://a
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const link=(text,url,cls)=>{const e=node('a',text,cls);e.href=url;return e};
+const aliases={'solar-learning-studio':'solar battery inverter photovoltaic wiring calculator','smart-pos':'barcode receipt printer retail cashier','pdf-office-studio':'document reader editor scanner','dj-ultimate-beat':'audio mixer decks music','dj-touch':'touchscreen audio mixer music','moviedeck':'movies iptv media','ultimate-karaoke':'sing songs music','network-monitor-pro':'lan wifi diagnostics','puzzle-collection':'logic brain training','arcade-collection':'action racing sports','ct-arcade':'arcade casual games','bios-programmer':'firmware chip motherboard','arduino-sketch-studio':'microcontroller programming','esp32-technician-suite':'firmware esp32 embedded'};const searchable=new Map(apps.map(a=>[a.id,(a.name+' '+a.category+' '+a.id+' '+a.platforms.join(' ')+' '+(aliases[a.id]||'')).toLowerCase()]));
 const type=a=>/\.apk$/i.test(a.name)?'Android':/\.(exe|msi)$/i.test(a.name)?'Windows':/\.zip$/i.test(a.name)?'Archive':'';
 const valid=a=>a&&typeof a.name==='string'&&type(a)&&a.state==='uploaded'&&Number.isFinite(Number(a.size))&&Number(a.size)>0&&typeof a.browser_download_url==='string'&&a.browser_download_url.startsWith(base+'/releases/download/');
 let index=new Map(),state='loading',busy=false;
@@ -11,7 +12,7 @@ const filesFor=(app,platform)=>{const releases=index.get(app.id)||[],files=[];fo
 const hasInstaller=(app,platform)=>filesFor(app,platform).some(f=>f.kind!=='Archive');
 function renderCatalogue(){
 const q=$('dc-search').value.trim().toLowerCase(),p=$('dc-platform').value,filter=$('dc-state').value;
-const items=apps.filter(a=>(!p||a.platforms.includes(p))&&q.split(/\s+/).every(t=>(a.name+' '+a.category+' '+a.id+' '+a.platforms.join(' ')).toLowerCase().includes(t))&&(!filter||(state==='ready'&&(filter==='published'?hasInstaller(a,p):!hasInstaller(a,p)))));
+const items=apps.filter(a=>(!p||a.platforms.includes(p))&&q.split(/\s+/).every(t=>searchable.get(a.id).includes(t))&&(!filter||(state==='ready'&&(filter==='published'?hasInstaller(a,p):!hasInstaller(a,p)))));
 $('dc-total').textContent=apps.length;$('dc-published').textContent=state==='ready'?apps.filter(a=>hasInstaller(a,'')).length:'—';$('dc-files').textContent=state==='ready'?[...index.values()].flat().reduce((n,r)=>n+r.assets.length,0):'—';
 $('dc-match').textContent=items.length+' of '+apps.length+' applications';const fragment=document.createDocumentFragment();
 for(const app of items){const card=node('article','','dc-card');card.append(node('p',app.category+' · '+app.platforms.join(' / '),'dc-kicker'),node('h3',app.name));
@@ -20,7 +21,7 @@ if(state==='ready')for(const {a,release,kind} of filesFor(app,p)){const box=node
 card.append(link('Application details →','apps/'+app.id+'.html','dc-detail'),link('Report issue','contact.html?'+new URLSearchParams({topic:'Bug report',app:app.name})));fragment.append(card)}
 if(!items.length)fragment.append(node('p',state!=='ready'&&filter?'Availability filters require a successful release check.':'No matching applications. Try resetting filters.'));
 $('dc-grid').replaceChildren(fragment);}
-function render(){renderCatalogue();renderPopular();versionHistory();}
+function render(){$('dc-recovery').hidden=state!=='error';renderCatalogue();renderPopular();versionHistory();}
 async function load(){if(busy)return;busy=true;state='loading';index=new Map();$('dc-refresh').disabled=true;$('dc-status').textContent='Checking official releases…';render();
 try{const next=new Map(apps.map(a=>[a.id,[]]));let complete=false;for(let page=1;page<=5;page++){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);let rows;try{const r=await fetch(api+'?per_page=100&page='+page,{signal:controller.signal,cache:'no-cache'});if(!r.ok)throw Error('Release API unavailable');rows=await r.json()}finally{clearTimeout(timer)}if(!Array.isArray(rows))throw Error('Invalid response');for(const r of rows){if(!r||r.draft||r.prerelease||typeof r.tag_name!=='string')continue;const app=apps.find(a=>r.tag_name.startsWith(a.id+'-v'));if(!app)continue;const assets=(Array.isArray(r.assets)?r.assets:[]).filter(valid);if(assets.length)next.get(app.id).push({...r,assets})}if(rows.length<100){complete=true;break}}if(!complete)throw Error('Release listing incomplete');for(const r of next.values())r.sort((a,b)=>(Date.parse(b.published_at)||0)-(Date.parse(a.published_at)||0));index=next;state='ready';$('dc-status').textContent='Official release availability checked.'}catch(e){state='error';$('dc-status').textContent='Release information unavailable. Retry or browse official GitHub Releases.'}finally{busy=false;$('dc-refresh').disabled=false;render()}}
 
