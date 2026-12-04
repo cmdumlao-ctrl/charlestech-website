@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "assets": [
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "solar-learning-studio-v12.13.0",
+      "CharlesTech_Solar_v12.13.0_Setup.exe",
+      383173787,
+      "sha256:6a6d0c5f6b6a27958fb12044c75ded56283cec2a6c8c79fcc027db87569f4cd2"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "solar-learning-studio-v1.0.0",
+      "CharlesTech_Solar_Android_v1.0.0.apk",
+      82869579,
+      "sha256:b6270682fc56282bfb23baac1d77148886fdb7ef1184cc8713faab4ac399736b"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "puzzle-collection-v1.0.0",
+      "CharlesTech_Puzzle_Collection_v1.0.0.apk",
+      58853811,
+      "sha256:5589b30f600a522c176d81d9439252077e764536468d64ce12533a4a4efadb95"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "ct-arcade-v1.0.0",
+      "CharlesTech_CT_Arcade_v1.0.0.apk",
+      64597520,
+      "sha256:75d40e8240f9641b8e10f0891f789ae17f12e53e379d1a828293adcb8426aaed"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "arcade-collection-v1.0.0",
+      "CharlesTech_Arcade_Collection_v1.0.0.apk",
+      52441866,
+      "sha256:f54fb81da9206ecc6c11b4a8b73802b4dd3817926fa91922f33e6a4105c22112"
+    ],
+    [
+      "cmdumlao-ctrl/CharlesTech-USB-Port-Share-Tool",
+      "usb-port-share-tool-v1.0.0",
+      "CharlesTech_USB_Port_Share_Tool_v1.0.0_Setup.exe",
+      50157293,
+      "sha256:920732f00a19306a0d103c6802e3817af6e70d9730a2629136c4f305cfd992cd"
+    ]
+  ]
+}
