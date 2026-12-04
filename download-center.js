@@ -17,7 +17,7 @@ $('dc-match').textContent=items.length+' of '+apps.length+' applications';const 
 for(const app of items){const card=node('article','','dc-card');card.append(node('p',app.category+' · '+app.platforms.join(' / '),'dc-kicker'),node('h3',app.name));
 const status=state==='ready'?(hasInstaller(app,p)?'Installer available':'No installer published yet'):state==='error'?'Availability unavailable':'Checking availability…';card.append(node('p',status,'dc-availability'));
 if(state==='ready')for(const {a,release,kind} of filesFor(app,p)){const box=node('section','','dc-file');box.append(node('strong',kind+' · '+release.tag_name.slice(app.id.length+1)),node('p',a.name+' · '+(Number(a.size)/1048576).toFixed(1)+' MB'),link('Download '+(kind==='Archive'?'archive':kind==='Android'?'APK':'Windows installer'),a.browser_download_url,'dc-download'),link('Release notes',base+'/releases/tag/'+encodeURIComponent(release.tag_name)));if(/^sha256:[a-f0-9]{64}$/i.test(a.digest||''))box.append(node('p','SHA-256: '+a.digest.slice(7),'dc-hash'));card.append(box)}
-card.append(link('Application details →','apps/'+app.id+'.html','dc-detail'));fragment.append(card)}
+card.append(link('Application details →','apps/'+app.id+'.html','dc-detail'),link('Report issue','contact.html?'+new URLSearchParams({topic:'Bug report',app:app.name})));fragment.append(card)}
 if(!items.length)fragment.append(node('p',state!=='ready'&&filter?'Availability filters require a successful release check.':'No matching applications. Try resetting filters.'));
 $('dc-grid').replaceChildren(fragment);renderPopular();versionHistory();}
 async function load(){if(busy)return;busy=true;state='loading';index=new Map();$('dc-refresh').disabled=true;$('dc-status').textContent='Checking official releases…';render();
