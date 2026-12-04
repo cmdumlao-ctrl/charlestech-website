@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: python tools/check_site.py
       - run: python tools/check_catalogue_sync.py
+      - run: node tools/check_release_data.cjs
       - run: python tools/check_assets.py
       - run: python tools/check_security.py
       - run: python tools/check_seo.py
