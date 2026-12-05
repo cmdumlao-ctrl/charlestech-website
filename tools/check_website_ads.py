@@ -61,6 +61,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
         else:
             route.abort()
     ctx.route("**/*", route_all)
+    ctx.add_init_script("sessionStorage.setItem('ct-welcome-promo-v1','1')")
     page = ctx.new_page()
     try:
         page.goto(origin + "index.html", wait_until="networkidle")

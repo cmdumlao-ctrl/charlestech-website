@@ -1,0 +1,37 @@
+"""Mocked Cloudflare welcome screen tests; never load live advertising."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+origin='https://charlestech-website.cmdumlao.workers.dev/'
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for width in (320,390,1440):
+        ctx=browser.new_context(viewport={'width':width,'height':640})
+        def route(r):
+            path=r.request.url.removeprefix(origin).split('?')[0]
+            if r.request.url.startswith(origin) and path in ('welcome-promo.js','welcome-promo.css','logo.svg'):
+                r.fulfill(path=str(ROOT/path))
+            elif r.request.url.startswith(origin) and path in ('','index.html'):
+                r.fulfill(content_type='text/html',body='<link rel="stylesheet" href="welcome-promo.css"><main>Website content</main><script src="welcome-promo.js" defer></script>')
+            else: r.abort()
+        ctx.route('**/*',route)
+        page=ctx.new_page()
+        page.goto(origin)
+        dialog=page.locator('#ct-welcome-promo')
+        dialog.wait_for(state='visible')
+        assert page.locator('#ct-welcome-skip').is_enabled()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#ct-welcome-skip').click()
+        dialog.wait_for(state='detached')
+        page.reload()
+        assert dialog.count()==0
+        page.evaluate("sessionStorage.removeItem('ct-welcome-promo-v1')")
+        page.reload()
+        dialog.wait_for(state='visible')
+        dialog.wait_for(state='detached',timeout=8000)
+        page.evaluate("sessionStorage.removeItem('ct-welcome-promo-v1')")
+        page.goto(origin+'?ct-welcome=off')
+        assert dialog.count()==0
+        ctx.close()
+    browser.close()
+print('PASS: welcome skip, countdown, session frequency, bypass, and viewport fixtures')

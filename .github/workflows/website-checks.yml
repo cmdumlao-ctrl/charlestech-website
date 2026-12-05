@@ -35,5 +35,6 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
+      - run: python tools/check_welcome_promo.py
       - run: python tools/check_website_ads.py
       - run: python tools/check_browser.py

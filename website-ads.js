@@ -33,6 +33,10 @@
       config.scriptUrl !== 'https://nap5k.com/tag.min.js' ||
       config.consentRequired !== true) return;
   if (new URL(location.href).searchParams.get('ct-ads') === 'off') return;
+  // Do not load paid advertising over the independent house promotion.
+  if (document.querySelector('#ct-welcome-promo[open]')) {
+    await new Promise(resolve => window.addEventListener('ct-welcome-finished',resolve,{once:true}));
+  }
   let loaded = false;
   let providerState = 'idle';
   let choice = null;
