@@ -1,4 +1,4 @@
-name: Publish verified DJ Ultimate Beat R91
+name: Finalize DJ Ultimate Beat R91 release notes
 on:
   push:
     paths:
@@ -6,10 +6,10 @@ on:
 permissions:
   contents: write
 jobs:
-  publish:
+  notes:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify assets and publish existing draft
+      - name: Verify published assets and update detailed release notes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -21,10 +21,36 @@ jobs:
           python3 - <<'PY'
           import json
           r=json.load(open("release.json"))
-          expected={"CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Portable.exe","CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Setup.exe","CharlesTech_DJ_Ultimate_Beat_v1.0.0_Android_DEBUG.apk"}
-          names={a["name"] for a in r["assets"]}
-          if names!=expected: raise SystemExit(f"Release assets mismatch: {names ^ expected}")
-          if any(a.get("size",0)<1000000 for a in r["assets"]): raise SystemExit("Unexpectedly small asset")
+          required={"CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Portable.exe","CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Setup.exe","CharlesTech_DJ_Ultimate_Beat_v1.0.0_Android_DEBUG.apk"}
+          assert {a["name"] for a in r["assets"]}==required, "Release assets mismatch"
+          assert not r["isDraft"], "Release must be public"
           PY
-          gh release edit "$tag" --draft=false
+          cat > release-notes.md <<'NOTES_EOF'
+          DJ ULTIMATE BEAT powered by CharlesTech - v1.0.0 (R91)
+          
+          Free four-deck DJ mixing application for Windows and Android. No activation or paid add-ons.
+          
+          Features:
+          - Four independently controlled music decks (A, B, C, D) with cue, play, BPM synchronization and crossfader.
+          - Offline BPM analysis, beat grids, quantization, beat nudges and loop controls.
+          - Virtual vinyl scratching with adjustable response, EQ, effects and master mixing controls.
+          - Drops Studio, sample banks and drum pads, local audio import and library tools.
+          - Customizable skins and layouts; optional native audio and MIDI on supported hardware.
+          
+          Official downloads:
+          - Windows Portable EXE - run without installing.
+          - Windows Setup EXE - standard desktop installation.
+          - Android APK - direct installation on supported Android devices.
+          
+          Sponsorship: Optional skippable startup prompt; clicking Visit Sponsor opens a third-party Monetag Direct Link in an external browser. Windows placement 12424413; Android placement 12424416. No automatic advertising interruptions during music playback.
+          
+          Distribution and compatibility:
+          - Windows EXEs are unsigned and may trigger SmartScreen.
+          - Android APK is debug-signed with the existing R64 signing certificate, and is not a Google Play production release. Preserve local data before uninstalling or switching signing certificates.
+          - Native audio latency, hardware MIDI/controller support and routing depend on the device.
+          - Import music you have permission to use; music is not bundled.
+          - Release version remains 1.0.0.
+          
+          NOTES_EOF
+          gh release edit "$tag" --notes-file release-notes.md
           gh release view "$tag" --json isDraft,url
