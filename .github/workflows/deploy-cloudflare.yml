@@ -1,0 +1,55 @@
+name: Deploy public website to Cloudflare Workers
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.json'
+      - '*.xml'
+      - '*.txt'
+      - 'apps/**'
+      - 'artwork/**'
+      - 'screenshots/**'
+      - 'car-logos/**'
+      - 'tools/build-cloudflare.mjs'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy-cloudflare.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: charlestech-cloudflare-public-site
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout approved website source
+        uses: actions/checkout@v4
+      - name: Build allowlisted public static assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/build-cloudflare.mjs
+          test -s cloudflare-dist/index.html
+          test -s cloudflare-dist/downloads.html
+          test -s cloudflare-dist/download-analytics.html
+          test -s cloudflare-dist/dj-ultimate-beat-manual.html
+          test ! -e cloudflare-dist/tools
+          test ! -e cloudflare-dist/docs
+          test ! -e cloudflare-dist/.github
+          test ! -e cloudflare-dist/integrations
+      - name: Deploy to Cloudflare only when approved credentials exist
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_TOKEN}" || -z "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+            echo "SKIPPED: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable auto-deploy"
+            exit 0
+          fi
+          npm exec --yes --package=wrangler@4.171.0 -- wrangler deploy --config wrangler.jsonc
