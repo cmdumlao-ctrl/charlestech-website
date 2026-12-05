@@ -51,6 +51,16 @@
       "repository": "cmdumlao-ctrl/charlestech-website"
     },
     {
+      "id": "dj-future-studio",
+      "name": "DJ Future Studio",
+      "category": "Music",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
       "id": "dj-touch",
       "name": "DJ Touch",
       "category": "Music",

@@ -35,12 +35,18 @@
     "enabled": false
   },
   "featured": [
+    "dj-future-studio",
     "solar-learning-studio",
     "puzzle-collection",
     "arcade-collection",
     "ct-arcade"
   ],
   "news": [
+    {
+      "title": "DJ Future Studio v1.0.0 now available",
+      "date": "2026-12-04",
+      "text": "Free two-deck mixing for Windows and Android. Windows Setup, Portable and production-signed Android APK are published with verified SHA-256 checksums. Optional sponsorship; no license activation."
+    },
     {
       "title": "DJ Ultimate Beat v1.0.0 now available for Windows and Android",
       "date": "2026-12-04",
