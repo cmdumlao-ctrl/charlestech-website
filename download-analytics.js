@@ -1,32 +1,60 @@
 (()=>{'use strict';
-const el=id=>document.getElementById(id),fmt=n=>n===null?'Unavailable':n.toLocaleString();
-let running=false;
-async function run(){if(running)return;running=true;el('analytics-refresh').disabled=true;el('analytics-status').textContent='Checking official GitHub releases…';
+const el=id=>document.getElementById(id);
+const fmt=n=>n===null?'Unavailable':Number(n).toLocaleString();
+const cell=(textValue,tag='td')=>{const c=document.createElement(tag);c.textContent=String(textValue);return c};
+let running=false,exportRows=[];
+const addRow=(parent,items)=>{const tr=document.createElement('tr');for(const value of items)tr.append(cell(value));parent.append(tr)};
+const escapeCSV=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+async function refresh(){
+if(running)return;running=true;exportRows=[];
+el('analytics-refresh').disabled=true;el('analytics-csv').disabled=true;
+el('analytics-status').textContent='Checking official GitHub releases…';
 for(const id of ['an-apps','an-files','an-windows','an-android'])el(id).textContent='—';
-el('analytics-rows').replaceChildren();
+for(const id of ['analytics-rows','analytics-assets'])el(id).replaceChildren();
 try{
 const apps=await CTReleaseData.catalogue(),index=await CTReleaseData.releases(apps),totals=CTReleaseData.totals(index);
-el('an-apps').textContent=totals.applications.toLocaleString();el('an-files').textContent=totals.files.toLocaleString();
+el('an-apps').textContent=fmt(totals.applications);el('an-files').textContent=fmt(totals.files);
 el('an-windows').textContent=fmt(totals.windows);el('an-android').textContent=fmt(totals.android);
-const rows=[];
+let byApp=[],byAsset=[];
 for(const app of apps){
-const releases=index.get(app.id)||[];let windows=0,android=0,unknownWindows=false,unknownAndroid=false,files=0;
-for(const release of releases)for(const asset of release.assets){
-const kind=CTReleaseData.kind(asset);if(kind!=='Windows'&&kind!=='Android')continue;files++;
-const count=CTReleaseData.count(asset);if(kind==='Windows'){if(count===null)unknownWindows=true;else windows+=count}else{if(count===null)unknownAndroid=true;else android+=count}
+let windows=0,android=0,missingWin=false,missingAndroid=false,hasWin=false,hasAndroid=false;
+for(const release of index.get(app.id)||[])for(const asset of release.assets){
+const kind=CTReleaseData.kind(asset);if(kind!=='Windows'&&kind!=='Android')continue;
+const n=CTReleaseData.count(asset);
+if(kind==='Windows'){hasWin=true;if(n===null)missingWin=true;else windows+=n}
+else {hasAndroid=true;if(n===null)missingAndroid=true;else android+=n}
+byAsset.push({app:app.name,name:asset.name,tag:release.tag_name,downloads:n});
 }
-if(!files)continue;
-const w=unknownWindows?null:windows,a=unknownAndroid?null:android;
-rows.push({name:app.name,windows:w,android:a,total:w===null||a===null?null:w+a,detail:'apps/'+app.id+'.html'});
+if(!hasWin&&!hasAndroid)continue;
+const win=!hasWin?0:missingWin?null:windows,and=!hasAndroid?0:missingAndroid?null:android;
+byApp.push({app:app.name,id:app.id,windows:win,android:and,total:win===null||and===null?null:win+and});
 }
-rows.sort((a,b)=>(b.total??-1)-(a.total??-1)||a.name.localeCompare(b.name));
-const fragment=document.createDocumentFragment();
-for(const row of rows){const tr=document.createElement('tr'),td=document.createElement('td'),a=document.createElement('a');a.textContent=row.name;a.href=row.detail;td.append(a);tr.append(td);for(const key of ['windows','android','total']){const c=document.createElement('td');c.textContent=fmt(row[key]);tr.append(c)}fragment.append(tr)}
-if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='No published installer assets were found.';tr.append(td);fragment.append(tr)}
-el('analytics-rows').replaceChildren(fragment);
-el('analytics-status').textContent='Published release metadata checked '+new Date().toLocaleString()+'.';
-}catch(error){el('analytics-status').textContent='Download analytics unavailable; GitHub release data could not be retrieved. Try Refresh.';const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Counts unavailable.';tr.append(td);el('analytics-rows').replaceChildren(tr)}
-finally{running=false;el('analytics-refresh').disabled=false}
+byApp.sort((a,b)=>(b.total??-1)-(a.total??-1)||a.app.localeCompare(b.app));
+byAsset.sort((a,b)=>(b.downloads??-1)-(a.downloads??-1)||a.app.localeCompare(b.app)||a.name.localeCompare(b.name));
+const appFrag=document.createDocumentFragment();
+for(const row of byApp){const tr=document.createElement('tr'),td=document.createElement('td'),link=document.createElement('a');link.href='apps/'+row.id+'.html';link.textContent=row.app;td.append(link);tr.append(td);for(const key of ['windows','android','total'])tr.append(cell(fmt(row[key])));appFrag.append(tr)}
+if(!byApp.length)addRow(appFrag,['No published installer assets were found.','','','']);
+el('analytics-rows').replaceChildren(appFrag);
+const assetFrag=document.createDocumentFragment();
+for(const row of byAsset)addRow(assetFrag,[row.app,row.name,row.tag,fmt(row.downloads)]);
+if(!byAsset.length)addRow(assetFrag,['No release assets found.','','','']);
+el('analytics-assets').replaceChildren(assetFrag);
+exportRows=byAsset;
+el('analytics-csv').disabled=!exportRows.length;
+el('analytics-status').textContent='Public counts refreshed '+new Date().toLocaleString()+'.';
+}catch(e){
+for(const id of ['analytics-rows','analytics-assets']){const fragment=document.createDocumentFragment();addRow(fragment,['GitHub release data unavailable.','','','']);el(id).replaceChildren(fragment)}
+el('analytics-status').textContent='Analytics unavailable. Confirm network access to api.github.com and select Refresh.';
+}finally{running=false;el('analytics-refresh').disabled=false}
 }
-el('analytics-refresh').addEventListener('click',run);run();
+function exportCSV(){
+if(!exportRows.length)return;
+const rows=[['Application','Asset filename','Release tag','GitHub recorded downloads'],...exportRows.map(x=>[x.app,x.name,x.tag,x.downloads===null?'Unavailable':x.downloads])];
+const csv=rows.map(row=>row.map(escapeCSV).join(',')).join('\r\n')+'\r\n';
+const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download='charlestech-public-download-counts.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el('analytics-refresh').addEventListener('click',refresh);
+el('analytics-csv').addEventListener('click',exportCSV);
+refresh();
 })();
