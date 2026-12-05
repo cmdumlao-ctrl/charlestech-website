@@ -4,7 +4,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 import json
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = json.loads((ROOT / 'application-catalogue.json').read_text())['applications']
@@ -144,6 +144,10 @@ try:
             def handler(route):
                 rows = [usb_fixture] if "/CharlesTech-USB-Port-Share-Tool/" in route.request.url else fixture
                 route.fulfill(status=200,content_type="application/json",body=json.dumps(rows))
+            baseline_pattern = '**/release-baseline.json'
+            fixture_baseline = {'schema': 1, 'assets': [a for a in json.loads((ROOT/'release-baseline.json').read_text(encoding='utf-8'))['assets'] if a[1] in {r['tag_name'] for r in fixture} or a[1] == usb_fixture['tag_name']]}
+            baseline_handler = lambda route: route.fulfill(status=200, content_type='application/json', body=json.dumps(fixture_baseline))
+            ctx.route(baseline_pattern,baseline_handler)
             ctx.route(route_pattern,handler)
             try:
                 page.goto(base+"index.html",wait_until="networkidle")
@@ -181,7 +185,7 @@ try:
                 layout(page,f"Release Health @ {width}")
                 fixture[0]["assets"][0]["digest"]="sha256:"+"0"*64
                 page.locator("#rh-refresh").click()
-                page.wait_for_function("document.querySelector('#rh-review').textContent === '1'")
+                expect(page.locator("#rh-review")).to_have_text("1", timeout=15000)
                 require(page.locator("#rh-ok").inner_text()=="5",f"Changed checksum detected @ {width}")
                 fixture[0]["assets"][0]["digest"]=next(row[3] for row in baseline if row[0]==fixture[0]["tag_name"])
                 page.goto(base+"release-notifications.html",wait_until="networkidle")
@@ -199,6 +203,7 @@ try:
                 require(page.locator("#app").input_value()=="Solar Learning Studio",f"Support app prefill @ {width}")
             finally:
                 ctx.unroute(route_pattern,handler)
+                ctx.unroute(baseline_pattern,baseline_handler)
             # API failures should not be represented as zero verified downloads.
             fail_handler = lambda route: route.fulfill(status=503,content_type="application/json",body="{}")
             ctx.route(route_pattern,fail_handler)
@@ -231,12 +236,17 @@ try:
             layout(page,f"Discovery centre @ {width}")
             page.goto(base+"media-center.html",wait_until="networkidle")
             require(page.locator(".ct-media-art").count()==5,f"Media graphics @ {width}")
-            require(page.locator("[data-share-path]").count()==5,f"Media sharing controls @ {width}")
+            require(page.locator("[data-share-path]").count()==6,f"Media sharing controls @ {width}")
             layout(page,f"Media center @ {width}")
             page.goto(base+"app-feedback.html",wait_until="networkidle")
+            page.locator("#fb-app").select_option("Solar Learning Studio")
             page.locator("#fb-platform").select_option("Windows")
             page.locator("#fb-app").select_option("CharlesTech Puzzle Collection")
             require(page.locator("#fb-platform").input_value()=="Android",f"Feedback platform guard @ {width}")
+            page.goto(base+"app-feedback.html?app=DJ%20Future%20Studio",wait_until="networkidle")
+            require(page.locator("#fb-app").input_value()=="DJ Future Studio",f"DJ feedback prefill @ {width}")
+            page.locator("#fb-platform").select_option("Windows")
+            require(page.locator("#fb-platform").input_value()=="Windows",f"DJ Windows feedback @ {width}")
             require(page.locator("#fb-consent").get_attribute("required") is not None,f"Feedback consent @ {width}")
             layout(page,f"Feedback center @ {width}")
             page.goto(base+"contact.html?topic=Beta%20testing",wait_until="networkidle")

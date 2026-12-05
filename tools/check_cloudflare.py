@@ -31,18 +31,18 @@ for url in urls:
     if m.og.get('og:image'):
         image=m.og['og:image']
         assert image.startswith(BASE) and (OUT/image[len(BASE):]).is_file(),image
-assert BASE+'sitemap.xml' in (OUT/'robots.txt').read_text()
-assert '12403952' in (OUT/'sw.js').read_text()
+assert BASE+'sitemap.xml' in (OUT/'robots.txt').read_text(encoding='utf-8')
+assert '12403952' in (OUT/'sw.js').read_text(encoding='utf-8')
 for private in ['.git','.github','tools','docs','integrations','wrangler.jsonc','README.md','developer.html','release-analytics.js','release-analytics.css','screenshot-manager.js','screenshot-manager.css','application-publishing.js','provider-review.js']:
     assert not (OUT/private).exists(),private
-cfg=json.loads((OUT/'site-config.json').read_text())
+cfg=json.loads((OUT/'site-config.json').read_text(encoding='utf-8'))
 assert cfg['websiteAdvertising']['enabled'] is False
 assert cfg['websiteAdvertising']['cloudflare']['adZoneId']=='12403986'
-html=(OUT/'index.html').read_text()
+html=(OUT/'index.html').read_text(encoding='utf-8')
 assert 'https://nap5k.com' in html and 'https://my.rtmark.net https://jhnwr.com' in html
 assert 'aichouphaugn.com' not in html
-assert 'https://nap5k.com' not in (ROOT/'index.html').read_text()
-assert OLD in (ROOT/'sitemap.xml').read_text()
+assert 'https://nap5k.com' not in (ROOT/'index.html').read_text(encoding='utf-8')
+assert OLD in (ROOT/'sitemap.xml').read_text(encoding='utf-8')
 assert 'href="'+OLD+'" data-github-website="true"' in html
 assert 'href="developer.html"' not in html
 assert 'CharlesTech promotional artwork</a>' not in html

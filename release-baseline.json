@@ -42,6 +42,27 @@
       "CharlesTech_USB_Port_Share_Tool_v1.0.0_Setup.exe",
       50157293,
       "sha256:920732f00a19306a0d103c6802e3817af6e70d9730a2629136c4f305cfd992cd"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "dj-future-studio-v1.0.0",
+      "CharlesTech_DJ_Future_Studio_v1.0.0_Android_Release.apk",
+      3211832,
+      "sha256:2b8d03e941b39c387dd611ced337e8d93f5eb742170656448523048dc96d3de0"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "dj-future-studio-v1.0.0",
+      "CharlesTech_DJ_Future_Studio_v1.0.0_Release.exe",
+      110718194,
+      "sha256:888a08b331652df72f57f93d4a6dddb7893eb55ee4e938a87dba212c3b4cbc99"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "dj-future-studio-v1.0.0",
+      "CharlesTech_DJ_Future_Studio_v1.0.0_Setup.exe",
+      121754195,
+      "sha256:f3f565fa7bef916bd64f81671613ad5d2b2b090cae0046234d3104be45562251"
     ]
   ]
 }
