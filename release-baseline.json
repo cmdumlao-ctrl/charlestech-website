@@ -63,6 +63,27 @@
       "CharlesTech_DJ_Future_Studio_v1.0.0_Setup.exe",
       121754195,
       "sha256:f3f565fa7bef916bd64f81671613ad5d2b2b090cae0046234d3104be45562251"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "dj-ultimate-beat-v1.0.0",
+      "CharlesTech_DJ_Ultimate_Beat_v1.0.0_Android_DEBUG.apk",
+      36987753,
+      "sha256:c62924ec91d2c203de595dd8292b8c1e0d16fe61f0a3b43164bc5535cecfd9ac"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "dj-ultimate-beat-v1.0.0",
+      "CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Portable.exe",
+      131984966,
+      "sha256:dd6644f2dfe78e6a41d8e7f91b5cce6925492b2eec62fd06b66d0373cabf70aa"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "dj-ultimate-beat-v1.0.0",
+      "CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Setup.exe",
+      144506849,
+      "sha256:a69a42491bafcb0bbf2f7aded08fd6ef3c221b8bf412db8cf559715e91373b1e"
     ]
   ]
 }
