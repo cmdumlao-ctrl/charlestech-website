@@ -266,7 +266,7 @@ footer .ct-phone-actions{display:flex;gap:8px;flex-wrap:wrap}
 .ct-home-header + main .hero .actions{gap:10px}
 .ct-home-header + main .hero .actions>*{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
 .ct-home-header + main .spotlight{min-width:0;padding:clamp(14px,2vw,24px)}
-.ct-home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.ct-home-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 0}
 .ct-home-shortcuts a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;min-width:0;line-height:1.45}
 .ct-home-shortcuts a:hover{border-color:var(--accent)}
 .ct-home-shortcuts strong{font-size:15px;line-height:1.4}

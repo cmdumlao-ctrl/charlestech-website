@@ -66,6 +66,9 @@ try:
             page.keyboard.press("Enter")
             require(page.locator("#main-content").evaluate("e=>document.activeElement===e"),f"Skip to main content @ {width}")
             require(page.locator("#grid .app").count()==APP_COUNT, f"Catalogue @ {width}: expected {APP_COUNT} apps")
+            require(page.locator('.ct-home-shortcuts a[href="media-center.html"]').is_visible(),f"Media Center homepage shortcut @ {width}")
+            require(page.locator('#mainNav a[href="media-center.html"]').count()==1,f"Media Center main navigation @ {width}")
+            require(page.locator('footer a[href="media-center.html"]').is_visible(),f"Media Center footer link @ {width}")
             if width<=560:
                 require(page.locator("#grid .app-view").first.bounding_box()["height"]>=44,f"Touch target @ {width}")
             require(page.locator("#priority-apps .ct-priority-card").count()==5,f"Priority showcase @ {width}")
