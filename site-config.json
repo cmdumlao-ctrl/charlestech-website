@@ -42,9 +42,14 @@
   ],
   "news": [
     {
+      "title": "DJ Ultimate Beat v1.0.0 now available for Windows and Android",
+      "date": "2026-12-04",
+      "text": "The free R91 four-deck DJ mixer is published with Windows Portable, Windows Setup and Android APK downloads. Features include BPM sync, scratching, loops, effects, EQ, Drops Studio and optional skippable Monetag sponsorship. Windows executables are unsigned and Android uses its existing debug-signing identity."
+    },
+    {
       "title": "CharlesTech applications are now available",
       "date": "2026-12-03",
-      "text": "Five official packages are published: Solar Learning Studio for Android and Windows, Puzzle Collection, Arcade Collection and CT Arcade. Visit the Download Center for installation files and verified checksums."
+      "text": "Official application downloads are available, including Solar Learning Studio, USB Port Share Tool, three Android game collections, and DJ Ultimate Beat for Windows and Android. Check the Download Center for current availability and file checksums."
     },
     {
       "title": "Independent distribution and updates",
