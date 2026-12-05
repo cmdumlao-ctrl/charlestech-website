@@ -1,0 +1,30 @@
+name: Publish verified DJ Ultimate Beat R91
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-dj-r91-once.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify assets and publish existing draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="dj-ultimate-beat-v1.0.0"
+          gh release view "$tag" --json assets,isDraft > release.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("release.json"))
+          expected={"CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Portable.exe","CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Setup.exe","CharlesTech_DJ_Ultimate_Beat_v1.0.0_Android_DEBUG.apk"}
+          names={a["name"] for a in r["assets"]}
+          if names!=expected: raise SystemExit(f"Release assets mismatch: {names ^ expected}")
+          if any(a.get("size",0)<1000000 for a in r["assets"]): raise SystemExit("Unexpectedly small asset")
+          PY
+          gh release edit "$tag" --draft=false
+          gh release view "$tag" --json isDraft,url
