@@ -10,6 +10,7 @@ on:
       - '*.xml'
       - '*.txt'
       - 'apps/**'
+      - 'ultimate-arcade/**'
       - 'artwork/**'
       - 'screenshots/**'
       - 'car-logos/**'
@@ -38,6 +39,7 @@ jobs:
           node tools/build-cloudflare.mjs
           test -s cloudflare-dist/index.html
           test -s cloudflare-dist/downloads.html
+          test -s cloudflare-dist/ultimate-arcade/index.html
           test -s cloudflare-dist/download-analytics.html
           test -s cloudflare-dist/dj-ultimate-beat-manual.html
           test ! -e cloudflare-dist/tools

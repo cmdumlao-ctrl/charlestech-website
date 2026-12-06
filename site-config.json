@@ -35,6 +35,7 @@
     "enabled": false
   },
   "featured": [
+    "ultimate-arcade-native",
     "dj-future-studio",
     "solar-learning-studio",
     "puzzle-collection",
@@ -42,6 +43,11 @@
     "ct-arcade"
   ],
   "news": [
+    {
+      "title": "CharlesTech Ultimate Arcade v1.0.0 now available",
+      "date": "2026-12-05",
+      "text": "30 native offline games for Windows and Android. Official NSIS installer and production-signed APK published with verified SHA-256 checksums. Optional sponsorship; no subscription."
+    },
     {
       "title": "DJ Future Studio v1.0.0 now available",
       "date": "2026-12-04",

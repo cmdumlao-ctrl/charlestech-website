@@ -11,7 +11,7 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
     copyFileSync(join(root, entry.name), join(out, entry.name));
   }
 }
-for (const dir of ['apps','artwork','car-logos','screenshots'].filter(dir=>existsSync(join(root,dir)))) {
+for (const dir of ['apps','artwork','car-logos','screenshots','ultimate-arcade'].filter(dir=>existsSync(join(root,dir)))) {
   cpSync(join(root,dir),join(out,dir),{recursive:true});
 }
 // Publish the Cloudflare-specific Monetag verification file without registering it.
@@ -26,7 +26,7 @@ function rewritePublicUrls(directory) {
   for (const entry of readdirSync(directory,{withFileTypes:true})) {
     const path = join(directory,entry.name);
     if (entry.isDirectory()) {
-      if (entry.name === 'apps') rewritePublicUrls(path);
+      if (['apps','ultimate-arcade'].includes(entry.name)) rewritePublicUrls(path);
       continue;
     }
     if (!/\.(html|xml|txt|js)$/.test(entry.name) || entry.name === 'sw.js') continue;

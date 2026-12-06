@@ -152,6 +152,16 @@
         "Windows"
       ],
       "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "ultimate-arcade-native",
+      "name": "CharlesTech Ultimate Arcade",
+      "category": "Games",
+      "platforms": [
+        "Android",
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
     }
   ]
 }
