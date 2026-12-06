@@ -14,7 +14,9 @@ for(const id of ['analytics-rows','analytics-assets'])el(id).replaceChildren();
 try{
 const apps=await CTReleaseData.catalogue(),index=await CTReleaseData.releases(apps),totals=CTReleaseData.totals(index);
 el('an-apps').textContent=fmt(totals.applications);el('an-files').textContent=fmt(totals.files);
-el('an-windows').textContent=fmt(totals.windows);el('an-android').textContent=fmt(totals.android);
+el('an-windows').textContent=fmt(totals.known?totals.windows:null);el('an-android').textContent=fmt(totals.known?totals.android:null);
+const pc=el('platform-comparison');pc.textContent=totals.known&&totals.downloads>0?'Windows: '+(100*totals.windows/totals.downloads).toFixed(1)+'% · Android: '+(100*totals.android/totals.downloads).toFixed(1)+'% of recorded installer downloads.':totals.known?'No recorded downloads yet.':'Unavailable: at least one installer counter is missing.';
+el('link-metadata').textContent=totals.files+' published, uploaded installer assets listed in GitHub metadata. Binary availability is not independently tested.';
 let byApp=[],byAsset=[];
 for(const app of apps){
 let windows=0,android=0,missingWin=false,missingAndroid=false,hasWin=false,hasAndroid=false;
@@ -44,6 +46,7 @@ el('analytics-csv').disabled=!exportRows.length;
 el('analytics-status').textContent='Public counts refreshed '+new Date().toLocaleString()+'.';
 }catch(e){
 for(const id of ['analytics-rows','analytics-assets']){const fragment=document.createDocumentFragment();addRow(fragment,['GitHub release data unavailable.','','','']);el(id).replaceChildren(fragment)}
+el('platform-comparison').textContent='Unavailable';el('link-metadata').textContent='Unavailable';
 el('analytics-status').textContent='Analytics unavailable. Confirm network access to api.github.com and select Refresh.';
 }finally{running=false;el('analytics-refresh').disabled=false}
 }
