@@ -99,6 +99,15 @@ try:
         if not target.is_file(): errors.append(f"Missing sitemap target: {url}")
 except Exception as exc:
     errors.append(f"Invalid sitemap: {exc}")
+# Keep the resource center synchronized with the registered catalogue.
+try:
+    resource = Page()
+    resource.feed((ROOT / "application-resource-center.html").read_text(encoding="utf-8"))
+    catalogue = json.loads((ROOT / "application-catalogue.json").read_text(encoding="utf-8"))
+    for app in catalogue["applications"]:
+        if app["id"] not in resource.ids: errors.append(f"Missing resource guide: {app['id']}")
+except Exception as exc:
+    errors.append(f"Resource center validation failed: {exc}")
 # Validate dynamic image paths, not just HTML links.
 for slug in ("yellow-brown","red","purple","navy-blue","light-blue","green","dark-gray","dark-blue","coffee-brown","brown","black"):
     asset = ROOT / "artwork" / "alcantara" / (slug + ".webp")
