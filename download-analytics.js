@@ -32,7 +32,7 @@ byApp.push({app:app.name,id:app.id,windows:win,android:and,total:win===null||and
 byApp.sort((a,b)=>(b.total??-1)-(a.total??-1)||a.app.localeCompare(b.app));
 byAsset.sort((a,b)=>(b.downloads??-1)-(a.downloads??-1)||a.app.localeCompare(b.app)||a.name.localeCompare(b.name));
 const appFrag=document.createDocumentFragment();
-for(const row of byApp){const tr=document.createElement('tr'),td=document.createElement('td'),link=document.createElement('a');link.href='apps/'+row.id+'.html';link.textContent=row.app;td.append(link);tr.append(td);for(const key of ['windows','android','total'])tr.append(cell(fmt(row[key])));appFrag.append(tr)}
+for(const row of byApp){const tr=document.createElement('tr'),td=document.createElement('td'),link=document.createElement('a');link.href=row.id==='usb-port-share-tool'?'https://github.com/cmdumlao-ctrl/CharlesTech-USB-Port-Share-Tool/releases':'apps/'+row.id+'.html';link.textContent=row.app;td.append(link);tr.append(td);for(const key of ['windows','android','total'])tr.append(cell(fmt(row[key])));appFrag.append(tr)}
 if(!byApp.length)addRow(appFrag,['No published installer assets were found.','','','']);
 el('analytics-rows').replaceChildren(appFrag);
 const assetFrag=document.createDocumentFragment();
