@@ -22,7 +22,7 @@ class Meta(HTMLParser):
         if tag=='meta' and a.get('property','').startswith('og:'): self.og[a['property']]=a.get('content')
 for url in urls:
     rel=url[len(BASE):]
-    path=OUT/(rel+'.html' if rel else 'index.html')
+    path=OUT/(rel+'index.html' if rel.endswith('/') else rel+'.html' if rel else 'index.html')
     assert path.is_file(),url
     m=Meta()
     m.feed(path.read_text(encoding='utf-8'))

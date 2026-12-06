@@ -95,6 +95,7 @@ try:
         url = loc.text or ""
         if not url.startswith(base): errors.append(f"Unexpected sitemap URL: {url}"); continue
         target = ROOT / (url[len(base):] or "index.html")
+        if target.is_dir(): target = target / "index.html"
         if not target.is_file(): errors.append(f"Missing sitemap target: {url}")
 except Exception as exc:
     errors.append(f"Invalid sitemap: {exc}")
