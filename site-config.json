@@ -78,14 +78,15 @@
     "scriptUrl": "https://nap5k.com/tag.min.js",
     "consentRequired": true,
     "scope": "homepage",
-    "note": "Cloudflare-only opt-in pilot; GitHub remains ad-free. Delivery may be blocked by strict CSP. Disable cloudflare.enabled to roll back.",
+    "note": "Cloudflare-only opt-in Vignette placement. GitHub remains ad-free. Provider controls dismissal and frequency. Disable cloudflare.enabled to roll back.",
     "cloudflare": {
       "hostname": "charlestech-website.cmdumlao.workers.dev",
       "verificationZoneId": "12403952",
       "verified": true,
       "enabled": true,
-      "adZoneId": "12403986",
-      "scriptUrl": "https://nap5k.com/tag.min.js"
+      "adZoneId": "12446455",
+      "scriptUrl": "https://n6wxm.com/vignette.min.js",
+      "format": "vignette-banner"
     }
   },
   "demonstrations": {},

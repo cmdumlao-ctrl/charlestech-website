@@ -61,13 +61,14 @@ function rewritePublicUrls(directory) {
 rewritePublicUrls(out);
 const cfg = JSON.parse(readFileSync(join(out,'site-config.json'),'utf8'));
 if (cfg.websiteAdvertising?.cloudflare?.enabled === true) {
+  if (cfg.websiteAdvertising.cloudflare.adZoneId !== "12446455" || cfg.websiteAdvertising.cloudflare.scriptUrl !== "https://n6wxm.com/vignette.min.js" || cfg.websiteAdvertising.cloudflare.format !== "vignette-banner") throw new Error("Unexpected advertising configuration");
   const path = join(out,'index.html');
   const html = readFileSync(path,'utf8');
   const old = "script-src 'self' 'unsafe-inline';";
   if (!html.includes(old)) throw new Error('Unexpected homepage CSP');
   const connect = "connect-src 'self' https://api.github.com https://formspree.io;";
   if (!html.includes(connect)) throw new Error('Unexpected connect-src policy');
-  writeFileSync(path,html.replace(old,"script-src 'self' 'unsafe-inline' https://nap5k.com;")
+  writeFileSync(path,html.replace(old,"script-src 'self' 'unsafe-inline' https://n6wxm.com;")
     .replace(connect,"connect-src 'self' https://api.github.com https://formspree.io https://my.rtmark.net https://jhnwr.com;"));
 }
 writeFileSync(join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');

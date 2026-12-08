@@ -13,16 +13,20 @@ SCRIPT = CONFIG["websiteAdvertising"]["scriptUrl"]
 assert SCRIPT == "https://nap5k.com/tag.min.js"
 assert CONFIG["websiteAdvertising"]["enabled"] is False
 assert CONFIG["websiteAdvertising"]["cloudflare"]["enabled"] is True
-assert CONFIG["websiteAdvertising"]["cloudflare"]["adZoneId"] == "12403986"
+assert CONFIG["websiteAdvertising"]["cloudflare"]["adZoneId"] == "12446455"
+VIGNETTE = CONFIG['websiteAdvertising']['cloudflare']['scriptUrl']
+assert VIGNETTE == 'https://n6wxm.com/vignette.min.js'
 HTML = (ROOT / "index.html").read_text()
-assert "https://nap5k.com" not in HTML, "GitHub source CSP must stay unchanged"
+assert "https://nap5k.com" not in HTML and "https://n6wxm.com" not in HTML, "GitHub source CSP must stay unchanged"
+assert "welcome-promo.js" not in HTML
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}/"
 
 def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=False, cloudflare=False):
     origin = 'https://charlestech-website.cmdumlao.workers.dev/' if cloudflare else base
-    zone = '12403986' if cloudflare else '12399029'
+    zone = '12446455' if cloudflare else '12399029'
+    provider_script = VIGNETTE if cloudflare else SCRIPT
     ctx = browser.new_context(viewport={"width": width, "height": 900}, service_workers="block")
     requests = []
     cfg = json.loads(json.dumps(CONFIG))
@@ -36,7 +40,8 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
             cfg["websiteAdvertising"]["zoneId"] = "invalid"
     def route_all(route):
         url = route.request.url
-        if url == SCRIPT:
+        if url in (SCRIPT, VIGNETTE):
+            assert url == provider_script, 'Unexpected ad format'
             requests.append(url)
             if fail:
                 route.abort()
@@ -46,7 +51,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
         elif url == origin + "index.html":
             # Simulate the Cloudflare build permission; all provider requests are intercepted.
             html = HTML.replace("script-src 'self' 'unsafe-inline';",
-                                "script-src 'self' 'unsafe-inline' https://nap5k.com;", 1)
+                                "script-src 'self' 'unsafe-inline' "+("https://n6wxm.com;" if cloudflare else "https://nap5k.com;"), 1)
             route.fulfill(status=200, content_type="text/html", body=html)
         elif url.startswith(origin + "site-config.json"):
             route.fulfill(status=500 if bad_config else 200, content_type="application/json",
@@ -61,7 +66,6 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
         else:
             route.abort()
     ctx.route("**/*", route_all)
-    ctx.add_init_script("sessionStorage.setItem('ct-welcome-promo-v1','1')")
     page = ctx.new_page()
     try:
         page.goto(origin + "index.html", wait_until="networkidle")

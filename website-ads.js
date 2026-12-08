@@ -11,7 +11,9 @@
   if (!cloudflare && !github) return;
   if (host === 'cmdumlao-ctrl.github.io') return;
   if (!['/','/index.html','/index','/charlestech-website/','/charlestech-website/index.html'].includes(location.pathname)) return;
-  const expectedZone = cloudflare ? '12403986' : '12399029';
+  const expectedZone = cloudflare ? '12446455' : '12399029';
+  const expectedScript = cloudflare ? 'https://n6wxm.com/vignette.min.js' : 'https://nap5k.com/tag.min.js';
+  const expectedFormat = cloudflare ? 'vignette-banner' : 'in-page-push';
   let config;
   try {
     const controller = new AbortController();
@@ -25,18 +27,14 @@
     if (cloudflare) {
       const target = config?.cloudflare;
       if (!target || target.hostname !== host || target.verified !== true) return;
-      config = {...config, enabled:target.enabled, zoneId:target.adZoneId, scriptUrl:target.scriptUrl};
+      config = {...config, enabled:target.enabled, zoneId:target.adZoneId, scriptUrl:target.scriptUrl, format:target.format};
     }
   } catch (_) { return; }
   if (!config || config.enabled !== true || config.provider !== 'Monetag' ||
-      config.format !== 'in-page-push' || config.zoneId !== expectedZone ||
-      config.scriptUrl !== 'https://nap5k.com/tag.min.js' ||
+      config.format !== expectedFormat || config.zoneId !== expectedZone ||
+      config.scriptUrl !== expectedScript ||
       config.consentRequired !== true) return;
   if (new URL(location.href).searchParams.get('ct-ads') === 'off') return;
-  // Do not load paid advertising over the independent house promotion.
-  if (document.querySelector('#ct-welcome-promo[open]')) {
-    await new Promise(resolve => window.addEventListener('ct-welcome-finished',resolve,{once:true}));
-  }
   let loaded = false;
   let providerState = 'idle';
   let choice = null;
@@ -46,7 +44,7 @@
   section.className = 'ct-ad-consent';
   section.id = 'ct-website-ad-preferences';
   const label = document.createElement('p');
-  label.textContent = 'Optional Monetag advertising may use browser or device information and cookies. Your choice does not affect access to downloads or content.';
+  label.textContent = 'Optional Monetag advertising may appear as a dismissible banner over this page and may use browser or device information and cookies. Your choice does not affect access to downloads or content.';
   const policy = document.createElement('a');
   policy.href = 'website-privacy.html';
   policy.textContent = 'Privacy policy';
@@ -66,12 +64,12 @@
     loaded = true;
     const s = document.createElement('script');
     s.dataset.zone = expectedZone;
-    s.src = 'https://nap5k.com/tag.min.js';
+    s.src = expectedScript;
     s.async = true;
     s.setAttribute('data-cfasync','false');
     providerState = 'loading';
     const timeout = setTimeout(() => { if (providerState === 'loading') { providerState = 'unconfirmed'; status.textContent = 'Advertising response is slow. Website access is unaffected.'; } }, 8000);
-    s.onload = () => { clearTimeout(timeout); providerState = 'script-loaded'; status.textContent = 'Optional advertising script loaded. Ad availability may vary.'; };
+    s.onload = () => { clearTimeout(timeout); providerState = 'script-loaded'; status.textContent = 'Optional advertising script loaded. Monetag controls banner availability and dismissal.'; };
     s.onerror = () => { clearTimeout(timeout); providerState = 'error'; status.textContent = 'Advertising unavailable. Website access is unaffected.'; };
     document.head.appendChild(s);
   };

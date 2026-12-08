@@ -37,11 +37,14 @@ for private in ['.git','.github','tools','docs','integrations','wrangler.jsonc',
     assert not (OUT/private).exists(),private
 cfg=json.loads((OUT/'site-config.json').read_text(encoding='utf-8'))
 assert cfg['websiteAdvertising']['enabled'] is False
-assert cfg['websiteAdvertising']['cloudflare']['adZoneId']=='12403986'
+assert cfg['websiteAdvertising']['cloudflare']['adZoneId']=='12446455'
 html=(OUT/'index.html').read_text(encoding='utf-8')
-assert 'https://nap5k.com' in html and 'https://my.rtmark.net https://jhnwr.com' in html
+assert 'https://n6wxm.com' in html and 'https://my.rtmark.net https://jhnwr.com' in html
 assert 'aichouphaugn.com' not in html
-assert 'https://nap5k.com' not in (ROOT/'index.html').read_text(encoding='utf-8')
+assert 'https://nap5k.com' not in html
+assert 'https://n6wxm.com' not in (ROOT/'index.html').read_text(encoding='utf-8')
+assert 'welcome-promo.js' not in html
+assert cfg['websiteAdvertising']['cloudflare']['format']=='vignette-banner'
 assert OLD in (ROOT/'sitemap.xml').read_text(encoding='utf-8')
 assert 'href="'+OLD+'" data-github-website="true"' in html
 assert 'href="developer.html"' not in html
