@@ -84,6 +84,13 @@
       "CharlesTech_DJ_Ultimate_Beat_v1.0.0_Windows_Setup.exe",
       144506849,
       "sha256:a69a42491bafcb0bbf2f7aded08fd6ef3c221b8bf412db8cf559715e91373b1e"
+    ],
+    [
+      "cmdumlao-ctrl/charlestech-website",
+      "android-runner-v1.0.0",
+      "CharlesTech_Android_Runner_v1.0.0_Setup.exe",
+      49273040,
+      "sha256:845224ea245b37e32a0108f89108193a3272ddd42a0b08bee6db3f5c20382475"
     ]
   ]
 }

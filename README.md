@@ -25,6 +25,7 @@ ct-arcade
 bios-programmer
 arduino-sketch-studio
 esp32-technician-suite
+android-runner
 
 ## Add official screenshots
 Upload approved screenshots into screenshots/<app-prefix>/ on main. Edit site-config.json, adding the app prefix as a key under screenshots and a list of relative image paths. Example:
@@ -47,6 +48,9 @@ Check desktop and mobile layouts, both themes, search, filters, app links, brows
 
 ## Terms
 Review terms.html for suitability before public release; it is a general website terms draft, not an application license or legal review.
+
+## Android Runner release administration
+The Windows v1.0.0 installer is published at https://github.com/cmdumlao-ctrl/charlestech-website/releases/tag/android-runner-v1.0.0. The shared catalogue, release baseline and site-config.json register its release and reviewed RC25 startup screenshot. Manage releases through authenticated GitHub or the owner-only local toolkit. Do not publish the private toolkit.
 
 ## Developer toolkit
 The owner toolkit is no longer published. Use authenticated GitHub and provider dashboards, or run the archived toolkit locally on a loopback-only server. Do not republish the toolkit without server-side authentication.

@@ -28,13 +28,18 @@
       }
     }
   },
-  "screenshots": {},
+  "screenshots": {
+    "android-runner": [
+      "screenshots/android-runner/windows/rc25-startup.webp"
+    ]
+  },
   "contact": {
     "provider": "formspree",
     "endpoint": "",
     "enabled": false
   },
   "featured": [
+    "android-runner",
     "ultimate-arcade-native",
     "dj-future-studio",
     "solar-learning-studio",
@@ -43,6 +48,11 @@
     "ct-arcade"
   ],
   "news": [
+    {
+      "title": "Android Runner v1.0.0 now available for Windows",
+      "date": "2026-12-08",
+      "text": "Official Windows Setup is published. Virtual Android phones and tablets, APK management and automatic runtime provisioning; hardware compatibility and startup performance vary. See the Android Runner application page and Download Center."
+    },
     {
       "title": "CharlesTech Ultimate Arcade v1.0.0 now available",
       "date": "2026-12-05",
@@ -90,5 +100,16 @@
     }
   },
   "demonstrations": {},
-  "verifiedScreenshots": {}
+  "verifiedScreenshots": {
+    "android-runner": [
+      {
+        "application": "android-runner",
+        "platform": "Windows",
+        "identity": "Android Runner v1.0.0 RC25 startup dashboard; build label visible, no binary equivalence or performance asserted",
+        "reviewed": true,
+        "sha256": "a645a5345d26cf7239bf62f87703bb5aa854f4178a6d3f155f7912ed8a8beb3b",
+        "path": "screenshots/android-runner/windows/rc25-startup.webp"
+      }
+    ]
+  }
 }
