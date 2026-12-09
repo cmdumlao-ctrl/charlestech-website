@@ -162,6 +162,15 @@
         "Windows"
       ],
       "repository": "cmdumlao-ctrl/charlestech-website"
+    },
+    {
+      "id": "android-runner",
+      "name": "Android Runner",
+      "category": "Utilities",
+      "platforms": [
+        "Windows"
+      ],
+      "repository": "cmdumlao-ctrl/charlestech-website"
     }
   ]
 }
