@@ -195,13 +195,13 @@ try:
                 require(page.locator('a[href$="/releases.atom"]').count()==1,f"Atom feed link @ {width}")
 
                 page.goto(base+"share-downloads.html",wait_until="networkidle")
-                require(page.locator("img.ct-qr").count()==5,f"QR inventory @ {width}")
+                require(page.locator("img.ct-qr").count()==6,f"QR inventory @ {width}")
                 for im in page.locator("img.ct-qr").all():
                     require(im.evaluate("e=>e.complete && e.naturalWidth>0"),f"QR image loaded @ {width}")
                 for language in ("fil","fr","es"):
                     page.goto(base+"downloads-"+language+".html",wait_until="networkidle")
                     require(page.locator("html").get_attribute("lang")==language,f"Language metadata {language}")
-                    require(page.locator(".dc-card a.dc-download").count()==5,f"Localized release links {language}")
+                    require(page.locator(".dc-card a.dc-download").count()==6,f"Localized release links {language}")
                 page.goto(base+"contact.html?topic=Bug%20report&app=Solar%20Learning%20Studio",wait_until="networkidle")
                 require(page.locator("#app").input_value()=="Solar Learning Studio",f"Support app prefill @ {width}")
             finally:
