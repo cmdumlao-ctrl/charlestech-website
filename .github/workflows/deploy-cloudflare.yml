@@ -51,7 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "${CLOUDFLARE_API_TOKEN}" || -z "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
-            echo "SKIPPED: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable auto-deploy"
-            exit 0
+            echo "::error::Cloudflare deployment not performed: configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets or deploy with authenticated Wrangler locally."
+            exit 1
           fi
           npm exec --yes --package=wrangler@4.171.0 -- wrangler deploy --config wrangler.jsonc

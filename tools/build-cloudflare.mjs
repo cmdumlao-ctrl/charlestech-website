@@ -69,7 +69,7 @@ if (cfg.websiteAdvertising?.cloudflare?.enabled === true) {
   const connect = "connect-src 'self' https://api.github.com https://formspree.io;";
   if (!html.includes(connect)) throw new Error('Unexpected connect-src policy');
   writeFileSync(path,html.replace(old,"script-src 'self' 'unsafe-inline' https://n6wxm.com;")
-    .replace(connect,"connect-src 'self' https://api.github.com https://formspree.io https://my.rtmark.net https://jhnwr.com;"));
+    .replace(connect,"connect-src 'self' https://api.github.com https://formspree.io https://my.rtmark.net https://jhnwr.com https://ldrws.com/401/12446455;"));
 }
 writeFileSync(join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
 console.log('Cloudflare public asset build complete. Cloudflare-specific canonical metadata, sharing links and sitemap generated.');

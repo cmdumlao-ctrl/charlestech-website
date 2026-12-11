@@ -16,6 +16,7 @@ assert CONFIG["websiteAdvertising"]["cloudflare"]["enabled"] is True
 assert CONFIG["websiteAdvertising"]["cloudflare"]["adZoneId"] == "12446455"
 VIGNETTE = CONFIG['websiteAdvertising']['cloudflare']['scriptUrl']
 assert VIGNETTE == 'https://n6wxm.com/vignette.min.js'
+ENDPOINT = 'https://ldrws.com/401/12446455'
 HTML = (ROOT / "index.html").read_text()
 assert "https://nap5k.com" not in HTML and "https://n6wxm.com" not in HTML, "GitHub source CSP must stay unchanged"
 assert "welcome-promo.js" not in HTML
@@ -29,6 +30,7 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
     provider_script = VIGNETTE if cloudflare else SCRIPT
     ctx = browser.new_context(viewport={"width": width, "height": 900}, service_workers="block")
     requests = []
+    endpoint_requests = []
     cfg = json.loads(json.dumps(CONFIG))
     if cloudflare:
         cfg["websiteAdvertising"]["cloudflare"]["enabled"] = enabled
@@ -48,10 +50,17 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
             else:
                 route.fulfill(status=200, content_type="application/javascript",
                               body="window.__ctMockAds=(window.__ctMockAds||0)+1;")
+        elif url.startswith("https://ldrws.com/"):
+            endpoint_requests.append(url)
+            route.fulfill(status=200, content_type="text/plain",
+                          headers={"Access-Control-Allow-Origin": "*"}, body="mock response")
         elif url == origin + "index.html":
             # Simulate the Cloudflare build permission; all provider requests are intercepted.
             html = HTML.replace("script-src 'self' 'unsafe-inline';",
                                 "script-src 'self' 'unsafe-inline' "+("https://n6wxm.com;" if cloudflare else "https://nap5k.com;"), 1)
+            if cloudflare:
+                html = html.replace("connect-src 'self' https://api.github.com https://formspree.io;",
+                                    "connect-src 'self' https://api.github.com https://formspree.io https://my.rtmark.net https://jhnwr.com "+ENDPOINT+";", 1)
             route.fulfill(status=200, content_type="text/html", body=html)
         elif url.startswith(origin + "site-config.json"):
             route.fulfill(status=500 if bad_config else 200, content_type="application/json",
@@ -99,6 +108,11 @@ def exercise(browser, width, enabled, invalid=False, fail=False, bad_config=Fals
                 page.wait_for_timeout(100)
             assert page.evaluate("window.__ctMockAds") == 1, "Mock provider did not execute"
         assert len(requests) == 1
+        if cloudflare and not fail:
+            # Browser-enforced CSP, intercepted before any actual third-party request.
+            assert page.evaluate("(url) => fetch(url).then(r => r.ok, () => false)", ENDPOINT+"?fixture=1")
+            assert not page.evaluate("(url) => fetch(url).then(r => r.ok, () => false)", "https://ldrws.com/401/unrelated")
+            assert endpoint_requests == [ENDPOINT+"?fixture=1"], endpoint_requests
         if not panel.is_visible():
             page.locator("#ct-ads-settings").click()
         allow.click()

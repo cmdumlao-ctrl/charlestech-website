@@ -40,6 +40,17 @@ assert cfg['websiteAdvertising']['enabled'] is False
 assert cfg['websiteAdvertising']['cloudflare']['adZoneId']=='12446455'
 html=(OUT/'index.html').read_text(encoding='utf-8')
 assert 'https://n6wxm.com' in html and 'https://my.rtmark.net https://jhnwr.com' in html
+# Only the observed zone-specific connection is allowed; not script, image or frame access.
+import re
+csp=re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"',html,re.I).group(1)
+directives={d.split()[0]:d.split()[1:] for d in csp.split(';') if d.strip()}
+assert 'https://ldrws.com/401/12446455' in directives['connect-src']
+assert 'https://ldrws.com' not in directives['connect-src']
+assert sum('ldrws.com' in token for tokens in directives.values() for token in tokens)==1
+assert 'ldrws.com' not in (ROOT/'index.html').read_text(encoding='utf-8')
+for other in OUT.rglob('*.html'):
+    if other != OUT/'index.html':
+        assert 'ldrws.com' not in other.read_text(encoding='utf-8'),other
 assert 'aichouphaugn.com' not in html
 assert 'https://nap5k.com' not in html
 assert 'https://n6wxm.com' not in (ROOT/'index.html').read_text(encoding='utf-8')
