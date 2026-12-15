@@ -24,6 +24,7 @@ jobs:
       - run: python tools/check_seo.py
       - run: node tools/build-cloudflare.mjs
       - run: python tools/check_cloudflare.py
+      - run: node tools/check_monetag_worker.mjs
       - run: python tools/check_links.py
   browser-audit:
     runs-on: ubuntu-24.04
@@ -36,5 +37,6 @@ jobs:
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python tools/check_welcome_promo.py
+      - run: node tools/build-cloudflare.mjs
       - run: python tools/check_website_ads.py
       - run: python tools/check_browser.py

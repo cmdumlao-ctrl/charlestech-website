@@ -55,6 +55,14 @@ assert 'aichouphaugn.com' not in html
 assert 'https://nap5k.com' not in html
 assert 'https://n6wxm.com' not in (ROOT/'index.html').read_text(encoding='utf-8')
 assert 'welcome-promo.js' not in html
+assert html.count('<!-- CT_MONETAG_HEAD -->')==1
+assert 'website-ads.js?v=31' in html
+assert "s.dataset.zone='12446455'" not in html
+assert not (OUT/'homepage.mjs').exists()
+wrangler=json.loads((ROOT/'wrangler.jsonc').read_text())
+assert wrangler['main']=='integrations/monetag-cloudflare/homepage.mjs'
+assert wrangler['assets']['binding']=='ASSETS'
+assert wrangler['assets']['run_worker_first']==['/','/index','/index.html']
 assert cfg['websiteAdvertising']['cloudflare']['format']=='vignette-banner'
 assert OLD in (ROOT/'sitemap.xml').read_text(encoding='utf-8')
 assert 'href="'+OLD+'" data-github-website="true"' in html

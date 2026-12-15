@@ -16,6 +16,7 @@ on:
       - 'car-logos/**'
       - 'tools/build-cloudflare.mjs'
       - 'wrangler.jsonc'
+      - 'integrations/monetag-cloudflare/**'
       - '.github/workflows/deploy-cloudflare.yml'
   workflow_dispatch:
 permissions:
@@ -37,6 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           node tools/build-cloudflare.mjs
+          node tools/check_monetag_worker.mjs
           test -s cloudflare-dist/index.html
           test -s cloudflare-dist/downloads.html
           test -s cloudflare-dist/ultimate-arcade/index.html
